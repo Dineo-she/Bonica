@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bonica - View Quotations</title>
+    <link rel="stylesheet" href="quotation.css">
+    <link rel="stylesheet" href="css/customer-quotation.css">
+    <!-- Professional Theme CSS -->
+    <link href="css/professional-theme.css" rel="stylesheet">
+    <!-- Navigation CSS -->
+    <link href="css/navigation.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom styles for quotation page -->
+    <style>
+        .page-header {
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 1rem 0;
+        }
+        
+        .page-header h1 {
+            color: #1f2937;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .page-subtitle {
+            color: #6b7280;
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .quotation-navigation {
+            margin-top: 1rem;
+        }
+        
+        /* Next Button Section */
+        .next-button-section {
+            margin: 1rem 0;
+            text-align: center;
+        }
+        
+        .next-button-container {
+            background: #f8fafc;
+            border: 2px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .next-button-container .btn {
+            margin-bottom: 1rem;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .next-button-help {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+        
+        /* Price Breakdown Styles */
+        .price-breakdown {
+            background: #f8fafc;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .price-breakdown-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .price-breakdown-header h3 {
+            color: #1f2937;
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0;
+        }
+        
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .price-item:last-child {
+            border-bottom: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2937;
+            background: #f0f9ff;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .price-item-label {
+            color: #374151;
+            font-weight: 500;
+        }
+        
+        .price-item-value {
+            color: #0d6efd;
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        /* Ensure proper spacing */
+        .content {
+            min-height: auto;
+            padding: 1rem 0;
+        }
+    </style>
+</head>
+<body>
+<nav class="professional-nav">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <img src="img/logo.jpeg" alt="Bonica Logo">
+      <span>Bonica</span>
+    </a>
+    <div class="nav-actions">
+      <div class="job-cart">
+        <button onclick="goToBookings()" class="btn btn-warning">
+          <i class="fas fa-shopping-cart me-2"></i>Job Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!--Sibus code (testing) -->
+
+<!-- Payment Section
+ <section id="bankingDetails">
+  <h2>Our Banking Details</h2>
+
+  <div class="banking-box">
+    <p><strong>Bank:</strong> Standard Bank</p>
+    <p><strong>Account Number:</strong> 123 4567 890</p>
+    <p><strong>Account Name:</strong> Bonica Plc</p>
+    <p><strong>Branch:</strong> Braamfontein</p>
+  </div>
+</section>
+ -->
+  <!-- Totals (calculated from Supabase) 
+<section> 
+  <h2>Payment Summary</h2>
+  <div class="summary">
+    <p>Subtotal: <span id="cartSubtotal">—</span></p>
+    <p>Bonica Service Fee (15%): <span id="serviceFee">—</span></p>
+    <p><strong>Total To Pay: <span id="grandTotal">—</span></strong></p>
+  </div>
+</section> 
+-->
+
+<!--end Sibus code (testing) -->
+
+    <!--sibus code
+
+
+<section class="payment-section">
+  <h2>Our Banking Details</h2>
+  <div id="bankingDetails" class="banking-box">
+     JS will fill this with AccNo, AccName, etc 
+  </div>
+
+  <h2>Payment Summary</h2>
+  <div class="summary">
+    <p>Subtotal: <span id="cartSubtotal">—</span></p>
+    <p>Bonica Service Fee (15%): <span id="serviceFee">—</span></p>
+    <p><strong>Total To Pay: <span id="grandTotal">—</span></strong></p>
+  </div>
+
+</section>
+
+ <h1>Our Banking Details</h1> -->
+<!-- Container to display banking details and booking price -->
+<!-- <div id="banking-details"></div> -->
+<!-- Container for proof of payment upload (if needed) -->
+<!-- <div id="proof-upload"></div> -->
+
+<!--end of sibus code-->
+
+
+    <main class="content">
+        <div class="container">
+            <div class="page-header">
+                <h1>View Available Quotations</h1>
+                <p class="page-subtitle">Select your preferred service provider</p>
+                
+                <div class="quotation-navigation">
+                    <a href="bookings.html" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Booking
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Loading indicator -->
+            <div id="loading-indicator" class="loading">
+                <div class="spinner"></div>
+                <p>Loading quotations...</p>
+            </div>
+
+            <!-- No quotations message -->
+            <div id="no-quotations" class="no-quotations" style="display: none;">
+                <div class="no-quotations-content">
+                    <i class="fas fa-clock fa-3x"></i>
+                    <h3>No Quotations Available Yet</h3>
+                    <p>Service providers are still working on your request. We'll notify you as soon as quotations are uploaded.</p>
+                    <button onclick="checkForQuotations()" class="btn-refresh">Refresh</button>
+                </div>
+            </div>
+
+            <!-- Quotations container -->
+            <div id="quotations-container" class="quotations-container" style="display: none;">
+                <div class="quotations-header">
+                    <h2>Available Quotations</h2>
+                    <p id="quotation-count">Loading...</p>
+                </div>
+                
+                <div id="quotations-list" class="quotations-list">
+                    <!-- Quotations will be populated here -->
+                </div>
+            </div>
+
+        <!-- Next Button Section -->
+        <div id="next-button-section" class="next-button-section">
+            <div class="next-button-container">
+                <button id="continueToSummaryBtn" class="btn btn-primary btn-lg">
+                    <i class="fas fa-arrow-right me-2"></i>Continue to Summary
+                </button>
+                <p class="next-button-help">Select quotations for your services to continue</p>
+            </div>
+        </div>
+
+        <!-- Price Breakdown Section -->
+        <div id="price-breakdown" class="price-breakdown" style="display: none;">
+            <div class="price-breakdown-header">
+                <h3>Price Breakdown</h3>
+            </div>
+            <div id="price-breakdown-content">
+                <!-- Price breakdown will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer class="professional-footer">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Get In Touch</h3>
+                    <dl class="alt">
+                        <dt>Address</dt>
+                        <dd>Joriseen Street, Johannesburg</dd>
+                        <dt>Phone</dt>
+                        <dd>076 244 9990</dd>
+                        <dt>Email</dt>
+                        <dd><a href="mailto:Bonica@gmail.com">Bonica@gmail.com</a></dd>
+                    </dl>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul class="divided">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Connect With Us</h3>
+                    <ul class="icons">
+                        <li><a href="#"><i class="fab fa-twitter"></i><span class="label">Twitter</span></a></li>
+                        <li><a href="#"><i class="fab fa-facebook-f"></i><span class="label">Facebook</span></a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i><span class="label">YouTube</span></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i><span class="label">LinkedIn</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <a href="#">Bonica Event Booking System</a>, All Rights Reserved. 
+                    Designed by <a href="https://htmlcodex.com">Keyware Development Company</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Universal Form Validation -->
+    <script src="js/form-validation.js"></script>
+    <script src="js/universal-validation-init.js"></script>
+    
+    <script src="js/booking-session-manager.js"></script>
+    <script src="js/customer-quotation.js"></script>
+    
+    <script>
+        // Clear localStorage if coming directly to quotation page without booking
+        document.addEventListener('DOMContentLoaded', function() {
+            const jobCartDetails = JSON.parse(localStorage.getItem('jobCartDetails') || '[]');
+            if (jobCartDetails.length === 0) {
+                console.log('⚠️ No booking data found. Redirecting to bookings...');
+                alert('Please start by booking services first.');
+                window.location.href = 'bookings.html';
+                return;
+            }
+        });
+
+        // Mobile menu toggle function
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Navigation function to go to bookings
+        function goToBookings() {
+            window.location.href = 'bookings.html';
+        }
+
+        // Check for quotations function
+        function checkForQuotations() {
+            // Reload the page to check for new quotations
+            window.location.reload();
+        }
+
+        // Initialize cart count from localStorage
+        function initializeCartCount() {
+            const cartCount = document.getElementById('cart-count');
+            if (cartCount) {
+                const cartData = localStorage.getItem('jobCart');
+                if (cartData) {
+                    const cart = JSON.parse(cartData);
+                    cartCount.textContent = cart.length;
+                } else {
+                    cartCount.textContent = '0';
+                }
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeCartCount();
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,595 @@
+@import url("https://fonts.googleapis.com/css?family=Lato");
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
+
+/* === MOBILE-FIRST RESPONSIVE FIXES === */
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Source Sans Pro', sans-serif;
+    box-sizing: border-box;
+    font-weight: 400;
+}
+
+body {
+    color: #7fd49b;
+    background-color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(0.9rem, 2vw, 1rem); /* Responsive font scaling */
+}
+
+/* Responsive typography - prevents tiny text on mobile */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 800;
+    font-size: clamp(1rem, 2.5vw, 1.5rem); /* Responsive headings */
+}
+
+h1 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+h2 { font-size: clamp(1.25rem, 3vw, 2rem); }
+h3 { font-size: clamp(1.1rem, 2.5vw, 1.5rem); }
+
+/* Navigation Bar - Mobile Responsive */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #7fd49b;
+    padding: clamp(10px, 3vw, 25px);
+    position: relative;
+    flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.logo img {
+    height: clamp(40px, 8vw, 50px); /* Responsive logo size */
+    width: auto;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: clamp(10px, 3vw, 25px); /* Responsive gap */
+    flex-wrap: wrap; /* Allow menu items to wrap */
+}
+
+.navbar ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.9rem, 2vw, 1rem); /* Responsive link text */
+    white-space: nowrap; /* Prevent text wrapping */
+    text-transform: uppercase;
+    transition: color 0.2s ease-in;
+}
+
+.navbar ul li a:hover {
+    color: #4a9363;
+}
+
+/* Hamburger Menu */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.hamburger div {
+    width: 25px;
+    height: 3px;
+    background-color: #fff;
+}
+
+/* Mobile Navigation */
+@media (max-width: 768px) {
+    .navbar ul {
+        flex-direction: column;
+        position: absolute;
+        top: 65px;
+        right: 0;
+        width: 200px;
+        background-color: #7fd49b;
+        display: none;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .navbar ul.active {
+        display: flex;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+}
+
+
+/* Content */
+.content {
+    flex: 1;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+h1 {
+    font-weight: normal;
+    font-size: 36px;
+    text-transform: uppercase;
+}
+
+h1 span {
+    font-size: 14px;
+    display: block;
+    margin-top: 10px;
+}
+
+
+/* Sibu's code */
+
+.payment-section {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  font-family: Arial, sans-serif;
+}
+
+.payment-section h2 {
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.banking-box {
+  padding: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #f9f9f9;
+  margin-bottom: 2rem;
+}
+
+.banking-box p {
+  margin: 0.3rem 0;
+}
+
+.summary {
+  background: #f1f8ff;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.summary p {
+  margin: 0.5rem 0;
+}
+
+.summary strong {
+  color: #0056b3;
+}
+
+
+p {
+    margin-top: 200px;
+}
+
+/*p a {
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    color: #fff;
+    padding: 5px 10px;
+    margin: 0 5px; */
+    /* background-color: #b83725; /* darken(#c0392b, 2%) */
+    /*transition: all 0.2s ease-in;
+}
+
+p a:hover {
+    background-color: #a93226; */ /* darken(#c0392b, 5%) */
+/*}
+
+.bank-details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px; *//* Small gap between lines */
+    /*font-size: 1rem;
+    margin-top: 10px;
+}*/
+
+.bank-details-list div {
+    margin: 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.bank-total-price {
+    margin-top: 18px;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.price-underline {
+    text-decoration: underline;
+}
+/* end of Sibu's code */
+
+/* File Upload */
+.custom-file-upload input[type="file"] {
+    font-size: 16px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #4a9363;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.custom-file-upload input[type="file"]:hover {
+    background-color: #36774a;
+}
+
+/* Button */
+.btn-continue {
+    background-color: #4a9363;
+    color: white;
+    border: none;
+    padding: 14px 40px;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 30px;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.btn-continue:hover {
+    background-color: #36774a;
+}
+
+/* Footer */
+#footer {
+    background-color: #7fd49b; /* green background */
+    color: #000; /* text black */
+    padding: 4em 2em;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2em;
+}
+
+#footer section {
+    flex: 1 1 250px;
+    min-width: 250px;
+}
+
+#footer h2 {
+    color: #fff; /* headings white */
+    margin-bottom: 1em;
+    font-size: 1.5em;
+}
+
+/* Quick Links */
+#footer ul.divided {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#footer ul.divided li a {
+    display: block;
+    padding: 0.25em 0;
+    color: #000; /* text black */
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+#footer ul.divided li a:hover {
+    color: #fff;
+}
+
+/* Social Icons */
+#footer ul.icons {
+    display: flex;
+    gap: 0.5em;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+#footer ul.icons li a {
+    display: inline-block;
+    width: 3em;
+    height: 3em;
+    text-align: center;
+    line-height: 3em;
+    border-radius: 5px;
+    background: #fff; /* white background */
+    color: #0dcf85; /* green icon */
+    transition: background 0.3s, color 0.3s;
+    font-size: 1.2em;
+}
+
+#footer ul.icons li a:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* Contact Info */
+#footer dl.alt dt {
+    font-weight: bold;
+    color: #000;
+    margin-top: 0.5em;
+}
+
+#footer dl.alt dd {
+    margin: 0 0 0.5em 0;
+    color: #000;
+}
+
+/* Copyright */
+#footer .copyright {
+    width: 100%;
+    text-align: center;
+    margin-top: 2em;
+    font-size: 0.9em;
+    color: #000;
+}
+
+#footer .copyright a {
+    color: #000;
+    text-decoration: underline;
+}
+
+#footer .copyright a:hover {
+    color: #fff;
+}
+
+/* === QUOTATION CARDS - MOBILE RESPONSIVE === */
+.quotation-card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: clamp(15px, 4vw, 25px);
+    margin: clamp(10px, 3vw, 20px);
+    flex: 1 1 clamp(280px, 45vw, 400px); /* Responsive card width */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 1px solid #e5e7eb;
+}
+
+.quotation-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.quotation-card.selected {
+    border: 2px solid #7fd49b;
+    background: #f8fffe;
+}
+
+.quotation-card h4 {
+    color: #1f2937;
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.quotation-card .price {
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
+    font-weight: 700;
+    color: #7fd49b;
+    margin: 10px 0;
+}
+
+.quotation-card .provider-info {
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    color: #6b7280;
+    margin: 8px 0;
+}
+
+.quotation-card .quotation-description {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+    color: #374151;
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.quotation-card .quotation-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.quotation-card .btn-select,
+.quotation-card .btn-view-file {
+    padding: clamp(8px, 2vw, 12px) clamp(15px, 4vw, 20px);
+    border: none;
+    border-radius: 6px;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex: 1;
+    min-width: 120px;
+}
+
+.quotation-card .btn-select {
+    background: #0d6efd;
+    color: white;
+}
+
+.quotation-card .btn-select:hover {
+    background: #0b5ed7;
+}
+
+.quotation-card .btn-select:disabled {
+    background: #d1d5db;
+    cursor: not-allowed;
+}
+
+.quotation-card .btn-view-file {
+    background: #f3f4f6;
+    color: #374151;
+    border: 1px solid #d1d5db;
+}
+
+.quotation-card .btn-view-file:hover {
+    background: #e5e7eb;
+}
+
+/* === QUOTATION GRID LAYOUT === */
+.quotations-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(10px, 3vw, 20px);
+    margin: 20px 0;
+}
+
+.job-cart-section {
+    width: 100%;
+    margin-bottom: 30px;
+}
+
+.service-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.service-header h3 {
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.service-badge {
+    background: #0d6efd;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: clamp(0.8rem, 2vw, 0.9rem);
+    font-weight: 600;
+    margin: 0 10px;
+}
+
+.selection-note {
+    color: #6b7280;
+    font-size: clamp(0.85rem, 2vw, 0.95rem);
+    font-style: italic;
+}
+
+/* === PRICE BREAKDOWN - MOBILE RESPONSIVE === */
+.price-breakdown {
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: clamp(15px, 4vw, 25px);
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.price-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(8px, 2vw, 12px) 0;
+    border-bottom: 1px solid #f3f4f6;
+    font-size: clamp(0.9rem, 2vw, 1rem);
+}
+
+.price-item:last-child {
+    border-bottom: none;
+    font-weight: 700;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+}
+
+/* === MOBILE RESPONSIVE BREAKPOINTS === */
+@media screen and (max-width: 980px) {
+    #footer {
+        flex-direction: column;
+        padding: 3em 2em;
+    }
+
+    #footer section {
+        width: 100%;
+        margin-bottom: 2em;
+    }
+    
+    /* Navigation adjustments for tablet */
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .navbar ul {
+        justify-content: center;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    /* Mobile navigation */
+    .navbar {
+        padding: 15px;
+    }
+    
+    .navbar ul {
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        text-align: center;
+    }
+    
+    /* Quotation cards stack vertically on mobile */
+    .quotations-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .quotation-card {
+        width: 95%;
+        max-width: 400px;
+    }
+    
+    .quotation-card .quotation-actions {
+        flex-direction: column;
+    }
+    
+    .quotation-card .btn-select,
+    .quotation-card .btn-view-file {
+        width: 100%;
+        min-width: auto;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    /* Small mobile adjustments */
+    body {
+        font-size: clamp(0.95rem, 3vw, 1rem);
+    }
+    
+    .quotation-card {
+        margin: 10px 5px;
+        padding: 15px;
+    }
+    
+    .service-header {
+        padding: 15px;
+    }
+    
+    .price-breakdown {
+        margin: 15px 5px;
+        padding: 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #footer {
+        padding: 2em 1em;
+    }
+}

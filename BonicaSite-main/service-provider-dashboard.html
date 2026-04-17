@@ -1,0 +1,2787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Provider Dashboard - Bonica Event Management</title>
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Professional Theme CSS -->
+    <link href="css/professional-theme.css" rel="stylesheet">
+    <!-- Navigation CSS -->
+    <link href="css/navigation.css" rel="stylesheet">
+    <!-- Mobile Responsive CSS -->
+    <link href="css/mobile-responsive.css" rel="stylesheet">
+    
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 600;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand img {
+            filter: brightness(0) invert(1);
+        }
+        
+        .sidebar {
+            background: white;
+            min-height: calc(100vh - 76px);
+            box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+        }
+        
+        .main-content {
+            background: #f8f9fa;
+            min-height: calc(100vh - 76px);
+            padding: 2rem;
+        }
+        
+        .card {
+            border: none;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-radius: 0.25rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .job-cart-card {
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #28a745;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+            position: relative;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        /* Job Cart Content Styling */
+        .job-cart-card .card-body {
+            padding: 1rem;
+            overflow: hidden;
+        }
+        
+        .job-cart-card .event-info {
+            margin-bottom: 1rem;
+        }
+        
+        .job-cart-card .event-info .info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: #495057;
+        }
+        
+        .job-cart-card .event-info .info-item i {
+            width: 20px;
+            color: #6c757d;
+            margin-right: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .job-cart-card .event-info .info-item strong {
+            color: #343a40;
+            margin-right: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .job-cart-card .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+        
+        .job-cart-card .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+        
+        .job-cart-card .status-accepted {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        /* Action Buttons */
+        .job-cart-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e9ecef;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        
+        .job-cart-actions .btn {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            font-weight: 600;
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 0.8rem;
+            max-width: calc(33.333% - 0.35rem);
+            min-width: 0;
+        }
+        
+        .job-cart-actions .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .job-cart-actions .btn-accept {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+        
+        .job-cart-actions .btn-decline {
+            background: linear-gradient(135deg, #dc3545 0%, #e74c3c 100%);
+            color: white;
+        }
+        
+        .job-cart-actions .btn-quotation {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .job-cart-actions {
+                flex-direction: column;
+                gap: 0.4rem;
+            }
+            
+            .job-cart-actions .btn {
+                flex: none;
+                width: 100%;
+                max-width: 100%;
+                padding: 0.6rem 1rem;
+                font-size: 0.85rem;
+            }
+            
+            /* Dashboard cards mobile fixes */
+            .dashboard-section .card {
+                margin-bottom: 1rem;
+                height: auto;
+            }
+            
+            .dashboard-section .card-body {
+                padding: 1rem;
+                text-align: center;
+            }
+            
+            .dashboard-section .card .btn {
+                width: 100%;
+                padding: 0.75rem;
+                font-size: 0.9rem;
+                white-space: normal;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            .dashboard-section .card h5 {
+                font-size: 1.1rem;
+                margin-bottom: 0.75rem;
+            }
+            
+            .dashboard-section .card p {
+                font-size: 0.9rem;
+                margin-bottom: 1rem;
+                line-height: 1.4;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .job-cart-card .card-body {
+                padding: 0.75rem;
+            }
+            
+            .job-cart-actions .btn {
+                padding: 0.5rem 0.75rem;
+                font-size: 0.8rem;
+            }
+            
+            /* Dashboard cards on very small screens */
+            .dashboard-section .card-body {
+                padding: 0.75rem;
+            }
+            
+            .dashboard-section .card .btn {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .dashboard-section .card h5 {
+                font-size: 1rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .dashboard-section .card p {
+                font-size: 0.85rem;
+                margin-bottom: 0.75rem;
+            }
+        }
+        
+        .job-cart-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        
+        .job-cart-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #0d6efd;
+            border-radius: 12px 12px 0 0;
+            padding: 1rem 1.5rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .job-cart-body {
+            padding: 1.5rem;
+        }
+        
+        .job-cart-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .job-cart-meta-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        
+        .job-cart-meta-item i {
+            margin-right: 0.5rem;
+            color: #0d6efd;
+        }
+        
+        .job-cart-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .status-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        
+        .status-new {
+            background-color: #ffc107;
+            color: #000;
+        }
+        
+        .profile-section {
+            padding: 1.5rem;
+            text-align: center;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .profile-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        .calendar-date {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            color: white;
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+            min-width: 60px;
+        }
+        
+        .date-day {
+            font-size: 1.5rem;
+            font-weight: bold;
+            line-height: 1;
+        }
+        
+        .date-month {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid #0d6efd;
+            border-radius: 12px 12px 0 0 !important;
+            padding: 1.5rem;
+            font-weight: 600;
+            color: #495057;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+            overflow: hidden;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        
+        /* Fix for dashboard action cards */
+        .dashboard-section .card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .dashboard-section .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.5rem;
+            overflow: hidden;
+        }
+        
+        .dashboard-section .card .btn {
+            margin-top: auto;
+            width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .job-cart-card {
+            border-left: 4px solid #28a745;
+            transition: all 0.3s ease;
+        }
+        
+        .job-cart-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            border-left-color: #20c997;
+        }
+        
+        .btn-accept {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-accept:hover {
+            background: linear-gradient(135deg, #218838 0%, #1ea085 100%);
+            transform: translateY(-1px);
+        }
+        
+        .btn-decline {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-decline:hover {
+            background: linear-gradient(135deg, #c82333 0%, #bd2130 100%);
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0056b3 100%);
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #0b5ed7 0%, #004085 100%);
+            transform: translateY(-1px);
+        }
+        
+        .loading-spinner {
+            display: none;
+        }
+        
+        .error-message {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border: 1px solid #f5c6cb;
+            color: #721c24;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .success-message {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border: 1px solid #c3e6cb;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .dashboard-section {
+            display: none;
+        }
+        
+        .dashboard-section.active {
+            display: block;
+        }
+        
+        .nav-link.active {
+            background-color: #0d6efd !important;
+            color: white !important;
+            border-radius: 8px;
+            margin: 2px 0;
+        }
+        
+        .nav-link {
+            border-radius: 8px;
+            margin: 2px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: #f8f9fa;
+            color: #0d6efd;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #6c757d;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+        
+        .service-info p {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+        
+        .service-info strong {
+            color: #495057;
+        }
+        
+        .badge {
+            font-size: 0.8rem;
+            padding: 0.5rem 0.75rem;
+            border-radius: 20px;
+        }
+        
+        h2 {
+            color: #495057;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-control {
+            border-radius: 8px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-light" style="background: white; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html" style="display: flex; align-items: center; gap: 0.75rem; color: #1f2937; font-weight: 700; font-size: 1.5rem;">
+                <img src="img/logo.jpeg" alt="Bonica Logo" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                <span>Bonica</span>
+            </a>
+            
+            <div class="navbar-nav ms-auto d-flex align-items-center">
+                <!-- Notification Bell -->
+                <div class="nav-item dropdown me-3" id="notification-dropdown">
+                    <button class="btn btn-link position-relative" type="button" data-bs-toggle="dropdown" style="color: #374151; border: none; background: none; font-size: 1.2rem;">
+                        <i class="fas fa-bell fa-lg"></i>
+                        <span class="notification-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="display: none; font-size: 0.7rem;">
+                            0
+                        </span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end notification-menu" style="width: 350px; max-height: 400px; overflow-y: auto;">
+                        <li class="dropdown-header">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span>Notifications</span>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="markAllNotificationsAsRead()">
+                                    Mark All Read
+                                </button>
+                            </div>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <div id="notifications-list">
+                            <li class="dropdown-item-text text-center text-muted">
+                                <i class="fas fa-spinner fa-spin"></i> Loading notifications...
+                            </li>
+                        </div>
+                    </ul>
+                </div>
+                
+                <!-- Profile Dropdown -->
+                <div class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" style="color: #374151; font-weight: 600;">
+                        <i class="fas fa-user me-2"></i>
+                        Service Provider
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="#" onclick="logout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>Logout
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0">
+                <div class="sidebar">
+                    <div class="profile-section">
+                        <div class="profile-avatar" id="provider-avatar">DM</div>
+                        <h6 class="mb-1" id="sidebar-name">Dineo Morei</h6>
+                        <small class="text-muted">Makeup Artist</small>
+                    </div>
+                    
+                    <nav class="nav flex-column">
+                        <a class="nav-link" href="#" onclick="showSection('overview')">
+                            <i class="fas fa-eye me-2"></i>
+                            Overview
+                        </a>
+                        <a class="nav-link active" href="#" onclick="showSection('job-carts')">
+                            <i class="fas fa-briefcase me-2"></i>
+                            Job Cards <span class="badge bg-warning ms-2" id="job-carts-count">0</span>
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('quotations')">
+                            <i class="fas fa-file-invoice me-2"></i>
+                            Quotations <span class="badge bg-info ms-2" id="quotations-count">0</span>
+                        </a>
+                <a class="nav-link" href="#" onclick="showSection('bookings')">
+                    <i class="fas fa-calendar-check me-2"></i>
+                    Manage Bookings <span class="badge bg-success ms-2" id="bookings-count">0</span>
+                </a>
+                        <a class="nav-link" href="#" onclick="showSection('notifications')">
+                            <i class="fas fa-bell me-2"></i>
+                            Notifications <span class="badge bg-danger ms-2" id="notifications-count">0</span>
+                        </a>
+                        <a class="nav-link" href="#" onclick="showSection('profile')">
+                            <i class="fas fa-user me-2"></i>
+                            Profile Management
+                        </a>
+                    </nav>
+                    </div>
+                    </div>
+                    
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10">
+                <div class="main-content">
+                    
+                    <!-- Messages -->
+                    <div id="messages-container"></div>
+                    
+                    <!-- Overview Section -->
+                    <div id="overview-section" class="dashboard-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Welcome, <span id="welcome-name">Lerato</span>!</h2>
+                            <small class="text-muted" id="current-date"></small>
+                    </div>
+                    
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-info-circle me-2"></i>
+                                        Your Service Information
+                    </div>
+                                    <div class="card-body">
+                                        <div id="service-info" class="service-info">
+                                            <div class="loading-spinner text-center">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading...
+                </div>
+            </div>
+                                </div>
+                            </div>
+                        </div>
+                            
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <i class="fas fa-chart-bar me-2"></i>
+                                        Quick Stats
+                                </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <h4 class="text-primary" id="available-jobs">0</h4>
+                                                <small>Available Jobs</small>
+                            </div>
+                                            <div class="col-4">
+                                                <h4 class="text-success" id="accepted-jobs">0</h4>
+                                                <small>Accepted Jobs</small>
+                        </div>
+                                            <div class="col-4">
+                                                <h4 class="text-info" id="quotations-sent">0</h4>
+                                                <small>Quotations Sent</small>
+                                </div>
+                            </div>
+                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Job Carts Section -->
+                    <div id="job-carts-section" class="dashboard-section active">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-briefcase me-2"></i>Incoming Job Cards</h2>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-primary" onclick="loadJobCarts()">
+                                    <i class="fas fa-refresh me-2"></i>Refresh
+                            </button>
+                    </div>
+                </div>
+
+                        <div id="job-carts-container">
+                            <div class="loading-spinner text-center">
+                                <i class="fas fa-spinner fa-spin"></i> Loading job carts...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quotations Section -->
+                    <div id="quotations-section" class="dashboard-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>My Quotations</h2>
+                            </div>
+                            
+                        <div id="quotations-container">
+                            <div class="loading-spinner text-center">
+                                <i class="fas fa-spinner fa-spin"></i> Loading quotations...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Schedule Section -->
+                    <div id="schedule-section" class="dashboard-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2><i class="fas fa-calendar-alt me-2"></i>Schedule</h2>
+                            <small class="text-muted">Upcoming Events</small>
+                        </div>
+                        
+                        <div id="schedule-container">
+                            <div class="loading-spinner text-center">
+                                <i class="fas fa-spinner fa-spin"></i> Loading schedule...
+                                    </div>
+                                        </div>
+                                    </div>
+                    
+                    <!-- Bookings Management Section -->
+                    <div id="bookings-section" class="dashboard-section">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h2>Manage Your Bookings</h2>
+                            </div>
+                            
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-edit fa-3x text-warning mb-3"></i>
+                                        <h5>Update Bookings</h5>
+                                        <p class="text-muted">Modify event details, times, and pricing</p>
+                                        <a href="sp-update-booking.html" class="btn btn-warning">
+                                            <i class="fas fa-edit me-2"></i>Update Booking
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-times fa-3x text-danger mb-3"></i>
+                                        <h5>Cancel Bookings</h5>
+                                        <p class="text-muted">Cancel bookings with proper reason</p>
+                                        <a href="sp-cancel-booking.html" class="btn btn-danger">
+                                            <i class="fas fa-times me-2"></i>Cancel Booking
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-file-invoice fa-3x text-primary mb-3"></i>
+                                        <h5>Upload Quotations</h5>
+                                        <p class="text-muted">Submit quotes for accepted jobs</p>
+                                        <a href="sp-quotation.html" class="btn btn-primary">
+                                            <i class="fas fa-upload me-2"></i>Upload Quote
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                        <div class="card-header">
+                                <i class="fas fa-calendar-check me-2"></i>
+                                Your Active Bookings
+                        </div>
+                            <div class="card-body">
+                                <div id="active-bookings-container">
+                                    <div class="loading-spinner text-center">
+                                        <i class="fas fa-spinner fa-spin"></i> Loading active bookings...
+                                    </div>
+                                </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                    <!-- Profile Section -->
+                    <div id="profile-section" class="dashboard-section">
+                        <h2>Profile Management</h2>
+                        
+                        <div class="card">
+                            <div class="card-header">
+                                <i class="fas fa-user me-2"></i>
+                                Personal Information
+                                    </div>
+                            <div class="card-body">
+                        <form id="profile-form">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                                <label for="first-name" class="form-label">First Name</label>
+                                                <input type="text" class="form-control" id="first-name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                                <label for="last-name" class="form-label">Last Name</label>
+                                                <input type="text" class="form-control" id="last-name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                                <label for="email" class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                                <label for="contact" class="form-label">Contact Number</label>
+                                                <input type="tel" class="form-control" id="contact" required>
+                                    </div>
+                                </div>
+                                        <div class="col-12">
+                                    <div class="mb-3">
+                                                <label for="location" class="form-label">Location</label>
+                                                <input type="text" class="form-control" id="location">
+                                    </div>
+                                </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save me-2"></i>Update Profile
+                                    </button>
+                                </form>
+                                </div>
+                                    </div>
+                                </div>
+                                        </div>
+                                        </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Universal Form Validation -->
+    <script src="js/form-validation.js"></script>
+    <script src="js/universal-validation-init.js"></script>
+    
+    <!-- Real-time Database Sync -->
+    <script src="js/realtime-database-sync.js"></script>
+
+    <script>
+        // Supabase initialization
+        const SUPABASE_URL = "https://spudtrptbyvwyhvistdf.supabase.co";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwdWR0cnB0Ynl2d3lodmlzdGRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU2OTk4NjgsImV4cCI6MjA3MTI3NTg2OH0.GBo-RtgbRZCmhSAZi0c5oXynMiJNeyrs0nLsk3CaV8A";
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Global variables
+        let currentServiceProvider = null;
+        let serviceProviderId = null;
+        let realtimeSync = null;
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', async function() {
+            await initializeDashboard();
+            await initializeRealtimeSystem();
+            await loadActiveBookings();
+            
+            // Listen for job cart updates from other windows
+            window.addEventListener('message', function(event) {
+                if (event.data && event.data.type === 'JOB_CART_UPDATED') {
+                    console.log('📦 Received job cart update notification, refreshing...');
+                    loadJobCarts();
+                }
+            });
+        });
+
+        async function initializeDashboard() {
+            try {
+        // Check authentication
+                serviceProviderId = localStorage.getItem("serviceProviderId");
+        const userType = localStorage.getItem("userType");
+        
+        if (!serviceProviderId || userType !== 'service_provider') {
+                    showMessage("Please log in as a service provider first.", "error");
+                    setTimeout(() => {
+            window.location.href = "Login.html";
+                    }, 2000);
+            return;
+        }
+
+                console.log("🔐 Authenticated as service provider:", serviceProviderId);
+
+                // Load service provider data
+                await loadServiceProviderData();
+                
+                // Load job carts
+                await loadJobCarts();
+                
+                // Load quotations
+                await loadQuotations();
+                
+                // Load schedule
+                await loadSchedule();
+                
+                // Update date
+                updateDate();
+                
+                // Show job carts section by default
+                showSection('job-carts');
+                
+                console.log("✅ Dashboard initialized successfully");
+                
+            } catch (error) {
+                console.error("❌ Error initializing dashboard:", error);
+                showMessage("Error loading dashboard: " + error.message, "error");
+            }
+        }
+
+        async function loadServiceProviderData() {
+            try {
+                console.log('🔍 Loading service provider data for ID:', serviceProviderId);
+                
+                const { data: provider, error } = await supabase
+                    .from('service_provider')
+                    .select(`
+                        service_provider_id,
+                        service_provider_name,
+                        service_provider_surname,
+                        service_provider_email,
+                        service_provider_contactno,
+                        service_provider_location,
+                        service_provider_verification,
+                        service_provider_service_type
+                    `)
+                    .eq('service_provider_id', serviceProviderId)
+                    .single();
+
+
+                if (error) {
+                    console.error('❌ Database error:', error);
+                    throw error;
+                }
+                if (!provider) {
+                    console.error('❌ No provider found for ID:', serviceProviderId);
+                    throw new Error("Service provider not found");
+                }
+
+                console.log('✅ Service provider loaded successfully:', provider);
+                
+                // Find matching service by service_type
+                let matchingService = null;
+                if (provider.service_provider_service_type) {
+                    console.log('🔍 Looking for service with type:', provider.service_provider_service_type);
+                    console.log('🔍 Provider service type (lowercase):', provider.service_provider_service_type.toLowerCase());
+                    
+                    // Try multiple matching strategies for better service matching
+                    let services = [];
+                    let serviceError = null;
+                    
+                    // Strategy 1: Exact match (most important)
+                    let { data: exactServices, error: exactError } = await supabase
+                        .from('service')
+                        .select('service_id, service_name, service_type')
+                        .ilike('service_type', provider.service_provider_service_type.toLowerCase());
+                    
+                    // Strategy 1.5: Exact service name match
+                    if (!exactServices || exactServices.length === 0) {
+                        const { data: nameMatchServices, error: nameError } = await supabase
+                            .from('service')
+                            .select('service_id, service_name, service_type')
+                            .ilike('service_name', provider.service_provider_service_type.toLowerCase());
+                        
+                        if (nameMatchServices && nameMatchServices.length > 0) {
+                            exactServices = nameMatchServices;
+                            console.log('✅ Found exact service name match');
+                        }
+                    }
+                    
+                    if (exactServices && exactServices.length > 0) {
+                        services = exactServices;
+                        console.log('✅ Found exact match for service type');
+                    } else {
+                        // Strategy 2: Partial match
+                        const { data: partialServices, error: partialError } = await supabase
+                            .from('service')
+                            .select('service_id, service_name, service_type')
+                            .ilike('service_type', `%${provider.service_provider_service_type.toLowerCase()}%`);
+                        
+                        if (partialServices && partialServices.length > 0) {
+                            services = partialServices;
+                            console.log('✅ Found partial match for service type');
+                        } else {
+                            // Strategy 3: Check for specific service type matches (more precise)
+                            const serviceTypeVariations = {
+                                'makeup artist': ['makeup', 'makeup artist', 'beauty makeup', 'bridal makeup'],
+                                'photographer': ['photography', 'photographer', 'photo', 'camera'],
+                                'caterer': ['catering', 'caterer', 'food', 'catering services'],
+                                'dj': ['dj', 'disc jockey', 'music dj', 'entertainment dj'],
+                                'decorator': ['decoration', 'decorator', 'decorating', 'event decoration'],
+                                'florist': ['flowers', 'florist', 'floral', 'flower arrangements'],
+                                'musician': ['music', 'musician', 'band', 'live music']
+                            };
+                            
+                            const serviceProviderType = provider.service_provider_service_type.toLowerCase();
+                            let variations = [];
+                            
+                            // Find the most specific match based on service provider type
+                            for (const [key, values] of Object.entries(serviceTypeVariations)) {
+                                if (serviceProviderType.includes(key) || values.some(v => serviceProviderType.includes(v))) {
+                                    variations = values;
+                                    break;
+                                }
+                            }
+                            
+                            // If no specific match found, use a more conservative approach
+                            if (variations.length === 0) {
+                                variations = [serviceProviderType]; // Only search for exact service type
+                            }
+                            
+                            for (const variation of variations) {
+                                const { data: varServices, error: varError } = await supabase
+                                    .from('service')
+                                    .select('service_id, service_name, service_type')
+                                    .ilike('service_type', `%${variation}%`);
+                                
+                                if (varServices && varServices.length > 0) {
+                                    services = varServices;
+                                    console.log(`✅ Found variation match for: ${variation}`);
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    
+                    
+                    if (!serviceError && services && services.length > 0) {
+                        matchingService = services[0]; // Take the first match
+                        console.log('✅ Found matching service:', matchingService);
+                    } else {
+                        console.log('⚠️ No matching service found, using service type as name');
+                    }
+                }
+                
+                // Set up the provider object with service information
+                currentServiceProvider = {
+                    ...provider,
+                    service_id: matchingService?.service_id || null,
+                    service: matchingService || {
+                        service_name: provider.service_provider_service_type || 'Professional Services',
+                        service_type: provider.service_provider_service_type || 'general'
+                    }
+                };
+                
+                console.log('✅ Final service provider object:', currentServiceProvider);
+
+                // Update UI with null checks
+                const providerNameElement = document.getElementById('provider-name');
+                if (providerNameElement) {
+                    providerNameElement.textContent = `${provider.service_provider_name} ${provider.service_provider_surname}`;
+                }
+                
+                const welcomeNameElement = document.getElementById('welcome-name');
+                if (welcomeNameElement) {
+                    welcomeNameElement.textContent = provider.service_provider_name;
+                }
+                
+                // Update sidebar profile with null checks
+                const initials = `${provider.service_provider_name.charAt(0)}${provider.service_provider_surname.charAt(0)}`.toUpperCase();
+                const providerAvatarElement = document.getElementById('provider-avatar');
+                if (providerAvatarElement) {
+                    providerAvatarElement.textContent = initials;
+                }
+                
+                const sidebarNameElement = document.getElementById('sidebar-name');
+                if (sidebarNameElement) {
+                    sidebarNameElement.textContent = `${provider.service_provider_name} ${provider.service_provider_surname}`;
+                    const nextElement = sidebarNameElement.nextElementSibling;
+                    if (nextElement) {
+                        nextElement.textContent = provider.service?.service_name || 'Professional Services';
+                    }
+                }
+
+                // Update service info with null check
+                const serviceInfoElement = document.getElementById('service-info');
+                if (serviceInfoElement) {
+                    serviceInfoElement.innerHTML = `
+                        <p><strong>Name:</strong> ${provider.service_provider_name} ${provider.service_provider_surname}</p>
+                        <p><strong>Email:</strong> ${provider.service_provider_email}</p>
+                        <p><strong>Contact:</strong> ${provider.service_provider_contactno || 'Not specified'}</p>
+                        <p><strong>Location:</strong> ${provider.service_provider_location || 'Not specified'}</p>
+                        <p><strong>Service:</strong> ${provider.service?.service_name || 'Not specified'}</p>
+                        <p><strong>Verification:</strong> 
+                            <span class="badge ${provider.service_provider_verification ? 'bg-success' : 'bg-warning'}">
+                                ${provider.service_provider_verification ? 'Verified' : 'Pending'}
+                            </span>
+                        </p>
+                    `;
+                }
+
+                // Update profile form with null checks
+                const firstNameElement = document.getElementById('first-name');
+                if (firstNameElement) firstNameElement.value = provider.service_provider_name;
+                
+                const lastNameElement = document.getElementById('last-name');
+                if (lastNameElement) lastNameElement.value = provider.service_provider_surname;
+                
+                const emailElement = document.getElementById('email');
+                if (emailElement) emailElement.value = provider.service_provider_email;
+                
+                const contactElement = document.getElementById('contact');
+                if (contactElement) contactElement.value = provider.service_provider_contactno || '';
+                
+                const locationElement = document.getElementById('location');
+                if (locationElement) locationElement.value = provider.service_provider_location || '';
+
+            } catch (error) {
+                console.error("Error loading service provider data:", error);
+                showMessage("Error loading profile: " + error.message, "error");
+            }
+        }
+
+
+        async function loadJobCarts() {
+            try {
+                // Get the service provider's service information first
+                if (!currentServiceProvider) {
+                    console.error('Service provider data not loaded');
+                    showMessage('Service provider data not loaded properly', 'error');
+                    return;
+                }
+
+                // Show loading indicator
+                const container = document.getElementById('job-carts-container');
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <p class="mt-2 text-muted">Loading job carts...</p>
+                    </div>
+                `;
+
+                console.log('🚀 Starting optimized job cart loading for service provider:', currentServiceProvider.service_provider_service_type);
+                console.log('⚡ Using optimized query with joins to prevent N+1 queries');
+                
+                // Start performance timing
+                const startTime = performance.now();
+
+                // Try to load real job carts filtered by service type and business rules
+                let realJobCarts = [];
+                let error = null;
+
+                if (currentServiceProvider.service_id) {
+                    console.log('🔍 Loading job carts by service_id:', currentServiceProvider.service_id);
+                    
+                    // Get date range for filtering (3-day grace period from creation)
+                    const threeDaysAgo = new Date();
+                    threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+                    threeDaysAgo.setHours(0, 0, 0, 0); // Start of day
+                    
+                    // Get today's date for event date filtering
+                    const today = new Date();
+                    today.setHours(0, 0, 0, 0);
+                    
+                    // Optimized query with better filtering and limit for performance
+                    const result = await supabase
+                    .from('job_cart')
+                    .select(`
+                        job_cart_id,
+                        service_id,
+                        client_id,
+                        event_id,
+                        job_cart_status,
+                        created_at,
+                        quotation_deadline,
+                        quotation_expiry_minutes,
+                        accepted_quotation_id,
+                        service:service_id (
+                            service_name,
+                            service_type
+                        ),
+                        event:event_id (
+                            event_date,
+                            event_type,
+                            event_location,
+                            event_start_time,
+                            event_end_time
+                        ),
+                        client:client_id (
+                            client_name,
+                            client_surname,
+                            client_email,
+                            client_contact
+                        )
+                    `)
+                    .eq('service_id', currentServiceProvider.service_id)
+                    .eq('job_cart_status', 'pending')
+                    .is('accepted_quotation_id', null) // Filter out accepted quotations at DB level
+                    .gte('created_at', threeDaysAgo.toISOString())
+                    .limit(50) // Limit results for better performance
+                    .order('created_at', { ascending: false });
+                    
+                    realJobCarts = result.data || [];
+                    error = result.error;
+                    
+                    // Additional client-side filtering for past events (accepted_quotation_id already filtered at DB level)
+                    realJobCarts = realJobCarts.filter(jobCart => {
+                        // Remove if event date has passed (only client-side filtering needed now)
+                        if (jobCart.event && jobCart.event.event_date) {
+                            const eventDate = new Date(jobCart.event.event_date);
+                            eventDate.setHours(0, 0, 0, 0);
+                            if (eventDate < today) {
+                                console.log('🗑️ Filtering out job cart with past event date:', jobCart.job_cart_id);
+                                return false;
+                            }
+                        }
+                        
+                        return true;
+                    });
+                    
+                    console.log(`✅ Filtered ${realJobCarts.length} valid job carts after applying business rules`);
+                } else {
+                    console.log('No service_id found, will use service-specific fake data');
+                }
+
+                let jobCarts = [];
+
+                // If we have real job carts, use them; otherwise use service-specific fake data
+                if (!error && realJobCarts && realJobCarts.length > 0) {
+                    console.log('✅ Found', realJobCarts.length, 'recent pending job carts for service:', currentServiceProvider.service?.service_name);
+                    
+                    // Process job carts using the already fetched joined data (optimized to avoid N+1 queries)
+                    jobCarts = realJobCarts.map((jobCart) => {
+                        const serviceName = jobCart.service?.service_name || 'Service Request';
+                        
+                        // Use data already fetched from the join query instead of making individual queries
+                        let eventType = 'Event';
+                        let eventDate = 'Date not specified';
+                        let eventLocation = 'Location not specified';
+                        let startTime = 'Time not specified';
+                        let endTime = 'Time not specified';
+                        
+                        // Use the already fetched event data from the join
+                        if (jobCart.event) {
+                            eventType = jobCart.event.event_type || jobCart.service?.service_name || 'Event';
+                            eventDate = jobCart.event.event_date || 'Date not specified';
+                            eventLocation = jobCart.event.event_location || 'Location not specified';
+                            startTime = jobCart.event.event_start_time || 'Time not specified';
+                            endTime = jobCart.event.event_end_time || 'Time not specified';
+                            console.log(`✅ Using joined event data for job cart ${jobCart.job_cart_id}:`, jobCart.event);
+                        } else {
+                            console.log(`⚠️ Job cart ${jobCart.job_cart_id} has no event data - using service info`);
+                            eventType = jobCart.service?.service_name || 'Service Request';
+                        }
+                        
+                        // Use the already fetched client data from the join
+                        let clientName = 'Client';
+                        if (jobCart.client) {
+                            clientName = `${jobCart.client.client_name || ''} ${jobCart.client.client_surname || ''}`.trim() || 'Client';
+                            console.log(`✅ Using joined client data for job cart ${jobCart.job_cart_id}:`, jobCart.client);
+                        }
+                        
+                        return {
+                            job_cart_id: jobCart.job_cart_id,
+                            job_cart_item: serviceName,
+                            job_cart_details: `Professional ${serviceName} for ${eventType}`,
+                            event_type: eventType,
+                            event_date: eventDate,
+                            event_location: eventLocation,
+                            start_time: startTime,
+                            end_time: endTime,
+                            client_name: clientName,
+                            estimated_price: 'Contact for Quote',
+                            urgency: 'medium',
+                            isReal: true,
+                            service_name: serviceName,
+                            service: jobCart.service,
+                            job_cart_status: jobCart.job_cart_status,
+                            created_at: jobCart.created_at
+                        };
+                    });
+                } else {
+                    console.log('📋 No recent pending job carts found for this service type');
+                    console.log('🔍 Showing empty state - no job carts created in the last 30 days with pending status');
+                    // Don't load all job carts - show empty state instead
+                    jobCarts = [];
+                }
+
+                if (jobCarts.length === 0) {
+                    const serviceName = currentServiceProvider.service?.service_name || 'your service';
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">No Job Requests for ${serviceName}</h4>
+                            <p class="text-muted">No clients are currently requesting ${serviceName.toLowerCase()} services. Check back later for new opportunities!</p>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-primary" onclick="loadJobCarts()">
+                                    <i class="fas fa-refresh me-2"></i>Refresh
+                                </button>
+                            </div>
+                    </div>
+                `;
+                    document.getElementById('job-carts-count').textContent = '0';
+                    document.getElementById('available-jobs').textContent = '0';
+                return;
+            }
+
+                container.innerHTML = jobCarts.map(jobCart => `
+                    <div class="col-md-6 col-lg-4">
+                        <div class="job-cart-card">
+                            <span class="status-badge ${jobCart.job_cart_status === 'pending' ? 'status-new' : 'bg-secondary'}">
+                                ${jobCart.job_cart_status === 'pending' ? 'NEW' : jobCart.job_cart_status?.toUpperCase() || 'PENDING'}
+                            </span>
+                            <div class="job-cart-header">
+                                <h6 class="mb-0">${jobCart.job_cart_item}</h6>
+                                <small class="text-muted">Created: ${new Date(jobCart.created_at).toLocaleDateString()}</small>
+                    </div>
+                            <div class="job-cart-body">
+                                <div class="job-cart-meta">
+                                    <div class="job-cart-meta-item">
+                                        <i class="fas fa-user"></i>
+                                        <span>Client: ${jobCart.client_name}</span>
+                    </div>
+                                    <div class="job-cart-meta-item">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <span>Location: ${jobCart.event_location}</span>
+                </div>
+                                    <div class="job-cart-meta-item">
+                                        <i class="fas fa-calendar"></i>
+                                        <span>Date: ${jobCart.event_date}</span>
+                                    </div>
+                        <div class="job-cart-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Time: ${jobCart.start_time || 'Time not specified'}</span>
+                        </div>
+                                    <div class="job-cart-meta-item">
+                                        <i class="fas fa-tag"></i>
+                                        <span>Event: ${jobCart.event_type}</span>
+                                    </div>
+                                    <div class="job-cart-meta-item">
+                                        <i class="fas fa-info-circle"></i>
+                                        <span>Status: ${jobCart.job_cart_status?.toUpperCase() || 'PENDING'}</span>
+                                    </div>
+                                    ${jobCart.event_id ? '' : '<div class="job-cart-meta-item"><i class="fas fa-clock"></i><span class="text-muted">Event details will be available once booking is confirmed</span></div>'}
+                                </div>
+                                <div class="job-cart-actions">
+                                    <button class="btn btn-success btn-sm" onclick="acceptJobCart('${jobCart.job_cart_id}', ${jobCart.isReal || false})">
+                                        <i class="fas fa-check me-1"></i>Accept
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" onclick="declineJobCart('${jobCart.job_cart_id}', ${jobCart.isReal || false})">
+                                        <i class="fas fa-times me-1"></i>Decline
+                                    </button>
+                                        <a href="sp-quotation.html?job_cart_id=${jobCart.job_cart_id}" class="btn btn-primary btn-sm" style="margin-top: 5px;">
+                                            <i class="fas fa-upload me-1"></i>Upload Quotation
+                                        </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+
+                document.getElementById('job-carts-count').textContent = jobCarts.length;
+                document.getElementById('available-jobs').textContent = jobCarts.length;
+                
+                // Log performance timing
+                const endTime = performance.now();
+                const loadTime = endTime - startTime;
+                console.log(`⚡ Job carts loaded in ${loadTime.toFixed(2)}ms (optimized with joins)`);
+
+            } catch (error) {
+                console.error("Error loading job carts:", error);
+                const container = document.getElementById('job-carts-container');
+                const serviceName = currentServiceProvider?.service?.service_name || 'your service';
+                
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h4 class="text-muted">Error Loading Job Requests</h4>
+                        <p class="text-muted">Unable to load job requests for ${serviceName}. Please try refreshing the page.</p>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary" onclick="loadJobCarts()">
+                                <i class="fas fa-refresh me-2"></i>Try Again
+                                        </button>
+                            </div>
+                            </div>
+                `;
+                
+                document.getElementById('job-carts-count').textContent = '0';
+                document.getElementById('available-jobs').textContent = '0';
+                showMessage("Error loading job requests: " + error.message, "error");
+            }
+        }
+
+        // Load quotations
+        async function loadQuotations() {
+            try {
+                const container = document.getElementById('quotations-container');
+                
+                // Get the service provider's service information first
+                if (!currentServiceProvider) {
+                    console.error('Service provider data not loaded');
+                    showMessage('Service provider data not loaded properly', 'error');
+                    return;
+                }
+
+                console.log('🔍 Loading quotations for service provider:', currentServiceProvider.service_provider_service_type);
+                
+                // Load quotations using the same logic as job carts
+                let quotations = [];
+                let error = null;
+
+                console.log('🔍 Loading quotations for service provider:', currentServiceProvider.service_provider_service_type);
+                
+                // Use the same filtering logic as job carts - by service_type instead of service_id
+                const result = await supabase
+                .from('quotation')
+                .select(`
+                    quotation_id,
+                    quotation_price,
+                    quotation_status,
+                    quotation_submission_date,
+                    quotation_submission_time,
+                    quotation_details,
+                    event_id,
+                    job_cart_id,
+                    service_provider_id,
+                    job_cart:job_cart_id (
+                        job_cart_id,
+                        service_id,
+                        client_id,
+                        event_id,
+                        service:service_id (
+                            service_name,
+                            service_type
+                        )
+                    )
+                `)
+                .eq('service_provider_id', serviceProviderId)
+                .order('quotation_submission_date', { ascending: false });
+                
+                quotations = result.data;
+                error = result.error;
+
+                if (error) {
+                    console.error('Error loading quotations:', error);
+                    const serviceName = currentServiceProvider?.service?.service_name || 'your service';
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4 class="text-muted">Error Loading Quotations</h4>
+                            <p class="text-muted">Unable to load quotations for ${serviceName}. Please try refreshing the page.</p>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-primary" onclick="loadQuotations()">
+                                    <i class="fas fa-refresh me-2"></i>Try Again
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('quotations-count').textContent = '0';
+                    document.getElementById('quotations-sent').textContent = '0';
+                    return;
+                }
+
+                // Filter quotations by service_id (same logic as job carts)
+                const serviceQuotations = quotations ? quotations.filter(quotation => 
+                    quotation.job_cart?.service_id === currentServiceProvider.service_id
+                ) : [];
+
+                if (serviceQuotations && serviceQuotations.length > 0) {
+                    console.log('✅ Found', serviceQuotations.length, 'quotations for service:', currentServiceProvider.service?.service_name);
+                    
+                    // Process quotations with separate data fetching
+                    const processedQuotations = await Promise.all(serviceQuotations.map(async (quotation) => {
+                        const serviceName = quotation.job_cart?.service?.service_name || 'Service Quotation';
+                        
+                        // Fetch client data if client_id exists
+                        let clientName = 'N/A';
+                        if (quotation.job_cart?.client_id) {
+                            const { data: clientData } = await supabase
+                                .from('client')
+                                .select('client_name, client_surname')
+                                .eq('client_id', quotation.job_cart.client_id)
+                                .single();
+                            
+                            if (clientData) {
+                                clientName = `${clientData.client_name || ''} ${clientData.client_surname || ''}`.trim() || 'N/A';
+                            }
+                        }
+                        
+                        // Fetch event data if event_id exists
+                        let eventType = 'N/A';
+                        let eventDate = 'N/A';
+                        let eventLocation = 'N/A';
+                        
+                        if (quotation.job_cart?.event_id) {
+                            const { data: eventData } = await supabase
+                                .from('event')
+                                .select('event_type, event_date, event_location')
+                                .eq('event_id', quotation.job_cart.event_id)
+                                .single();
+                            
+                            if (eventData) {
+                                eventType = eventData.event_type || 'N/A';
+                                eventDate = eventData.event_date ? new Date(eventData.event_date).toLocaleDateString() : 'N/A';
+                                eventLocation = eventData.event_location || 'N/A';
+                            }
+                        }
+                        
+                        return {
+                            ...quotation,
+                            serviceName,
+                            clientName,
+                            eventType,
+                            eventDate,
+                            eventLocation
+                        };
+                    }));
+                    
+                    container.innerHTML = processedQuotations.map(quotation => `
+                        <div class="card mb-3">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-8">
+                                        <h6 class="card-title">${quotation.serviceName}</h6>
+                                        <p class="card-text">
+                                            <strong>Client:</strong> ${quotation.clientName}<br>
+                                            <strong>Event:</strong> ${quotation.eventType}<br>
+                                            <strong>Date:</strong> ${quotation.eventDate}<br>
+                                            <strong>Location:</strong> ${quotation.eventLocation}
+                                        </p>
+                                    </div>
+                                    <div class="col-md-4 text-end">
+                                        <h5 class="text-primary">R ${quotation.quotation_price || quotation.quotation_amount || '0.00'}</h5>
+                                        <span class="badge ${quotation.quotation_status === 'accepted' ? 'bg-success' : quotation.quotation_status === 'pending' ? 'bg-warning' : 'bg-secondary'}">
+                                            ${quotation.quotation_status?.toUpperCase() || 'PENDING'}
+                                        </span>
+                                        <br>
+                                        <small class="text-muted">${quotation.quotation_submission_date ? new Date(quotation.quotation_submission_date).toLocaleDateString() : 'N/A'}</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                    
+                    // Update quotations count
+                    document.getElementById('quotations-count').textContent = serviceQuotations.length;
+                    document.getElementById('quotations-sent').textContent = serviceQuotations.length;
+                } else {
+                    const serviceName = currentServiceProvider?.service?.service_name || 'your service';
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-file-invoice fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">No Quotations for ${serviceName}</h4>
+                            <p class="text-muted">You haven't submitted any quotations for ${serviceName.toLowerCase()} services yet.</p>
+                            <div class="mt-3">
+                                <a href="sp-quotation.html" class="btn btn-primary">
+                                    <i class="fas fa-plus me-2"></i>Create New Quotation
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    document.getElementById('quotations-count').textContent = '0';
+                    document.getElementById('quotations-sent').textContent = '0';
+                }
+                
+            } catch (error) {
+                console.error('Error loading quotations:', error);
+            const container = document.getElementById('quotations-container');
+                const serviceName = currentServiceProvider?.service?.service_name || 'your service';
+                
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h4 class="text-muted">Error Loading Quotations</h4>
+                        <p class="text-muted">Unable to load quotations for ${serviceName}. Please try refreshing the page.</p>
+                        <div class="mt-3">
+                            <button class="btn btn-outline-primary" onclick="loadQuotations()">
+                                <i class="fas fa-refresh me-2"></i>Try Again
+                            </button>
+                                </div>
+                            </div>
+                `;
+                
+                document.getElementById('quotations-count').textContent = '0';
+                document.getElementById('quotations-sent').textContent = '0';
+                showMessage("Error loading quotations: " + error.message, "error");
+            }
+        }
+
+
+        // Load schedule with real upcoming bookings
+        async function loadSchedule() {
+            try {
+                const container = document.getElementById('schedule-container');
+                
+                if (!currentServiceProvider) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4 class="text-muted">Service Provider Data Not Loaded</h4>
+                            <p class="text-muted">Please refresh the page</p>
+                </div>
+            `;
+                    return;
+                }
+
+
+                // Load accepted quotations (instead of non-existent job_cart_acceptance table)
+                const { data: acceptedQuotations, error: jobCartError } = await supabase
+                    .from('quotation')
+                    .select(`
+                        quotation_id,
+                        quotation_status,
+                        job_cart:job_cart_id (
+                            job_cart_id,
+                            job_cart_item,
+                            client:client_id (
+                                client_name,
+                                client_surname
+                            ),
+                            event:event_id (
+                                event_date,
+                                event_start_time,
+                                event_end_time,
+                                event_location
+                            )
+                        )
+                    `)
+                    .eq('service_provider_id', currentServiceProvider.service_provider_id)
+                    .eq('quotation_status', 'accepted');
+
+                // Load confirmed quotations
+                const { data: confirmedQuotations, error: quotationError } = await supabase
+                    .from('quotation')
+                    .select(`
+                        quotation_id,
+                        quotation_price,
+                        quotation_status,
+                        job_cart:job_cart_id (
+                            job_cart_id,
+                            job_cart_item,
+                            client:client_id (
+                                client_name,
+                                client_surname
+                            ),
+                            event:event_id (
+                                event_date,
+                                event_start_time,
+                                event_end_time,
+                                event_location
+                            )
+                        )
+                    `)
+                    .eq('service_provider_id', currentServiceProvider.service_provider_id)
+                    .eq('quotation_status', 'confirmed');
+
+                if (jobCartError) console.error('Error loading accepted quotations:', jobCartError);
+                if (quotationError) console.error('Error loading confirmed quotations:', quotationError);
+
+                // Combine and filter for future events
+                const upcomingEvents = [];
+                
+                if (acceptedQuotations) {
+                    acceptedQuotations.forEach(quotation => {
+                        if (quotation.job_cart?.event) {
+                            const eventDate = new Date(quotation.job_cart.event.event_date);
+                            if (eventDate >= new Date()) {
+                                upcomingEvents.push({
+                                    type: 'accepted_quotation',
+                                    date: quotation.job_cart.event.event_date,
+                                    time: quotation.job_cart.event.event_start_time,
+                                    endTime: quotation.job_cart.event.event_end_time,
+                                    location: quotation.job_cart.event.event_location,
+                                    client: quotation.job_cart.client,
+                                    service: quotation.job_cart.job_cart_item,
+                                    status: 'Accepted'
+                                });
+                            }
+                        }
+                    });
+                }
+
+                if (confirmedQuotations) {
+                    confirmedQuotations.forEach(quotation => {
+                        if (quotation.job_cart?.event) {
+                            const eventDate = new Date(quotation.job_cart.event.event_date);
+                            if (eventDate >= new Date()) {
+                                upcomingEvents.push({
+                                    type: 'confirmed_quotation',
+                                    date: quotation.job_cart.event.event_date,
+                                    time: quotation.job_cart.event.event_start_time,
+                                    endTime: quotation.job_cart.event.event_end_time,
+                                    location: quotation.job_cart.event.event_location,
+                                    client: quotation.job_cart.client,
+                                    service: quotation.job_cart.job_cart_item,
+                                    quotationPrice: quotation.quotation_price,
+                                    status: 'Confirmed'
+                                });
+                            }
+                        }
+                    });
+                }
+
+                // Sort by date
+                upcomingEvents.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+                // Update accepted jobs count
+                document.getElementById('accepted-jobs').textContent = upcomingEvents.length;
+
+                // Display events
+                if (upcomingEvents.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar-alt fa-3x text-primary mb-3"></i>
+                            <h4 class="text-muted">No Upcoming Events</h4>
+                            <p class="text-muted">Your accepted job carts and confirmed bookings will appear here</p>
+                                    </div>
+                    `;
+                } else {
+                    container.innerHTML = upcomingEvents.map(event => `
+                        <div class="schedule-item mb-3 p-3 border rounded">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6 class="mb-1">
+                                        <i class="fas fa-${event.type === 'job_cart' ? 'briefcase' : 'file-invoice'} me-2"></i>
+                                        ${event.service}
+                                    </h6>
+                                    <p class="mb-1 text-muted">
+                                        <i class="fas fa-user me-1"></i>
+                                        ${event.client?.client_name} ${event.client?.client_surname}
+                                    </p>
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar me-1"></i>
+                                        ${new Date(event.date).toLocaleDateString()}
+                                        <i class="fas fa-clock ms-2 me-1"></i>
+                                        ${event.time} - ${event.endTime}
+                                    </small>
+                                    <br>
+                                    <small class="text-muted">
+                                        <i class="fas fa-map-marker-alt me-1"></i>
+                                        ${event.location}
+                                    </small>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge bg-${event.type === 'job_cart' ? 'success' : 'primary'}">${event.status}</span>
+                                    ${event.quotationPrice ? `<br><small class="text-success">R${event.quotationPrice}</small>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                }
+                
+                console.log('✅ Schedule loaded successfully');
+
+            } catch (error) {
+                console.error('Error loading schedule:', error);
+                const container = document.getElementById('schedule-container');
+                container.innerHTML = `
+                    <div class="text-center py-5">
+                        <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                        <h4 class="text-muted">Error Loading Schedule</h4>
+                        <p class="text-muted">${error.message}</p>
+                    </div>
+                `;
+                document.getElementById('accepted-jobs').textContent = '0';
+            }
+        }
+
+        async function acceptJobCart(jobCartId, isReal = false) {
+            try {
+                if (isReal) {
+                    // Update real job cart in database (without updated_at column)
+                    const { error } = await supabase
+                        .from('job_cart')
+                        .update({ job_cart_status: 'accepted' })
+                        .eq('job_cart_id', jobCartId);
+
+                    if (error) throw error;
+                    
+                    // Get the job cart details to store in localStorage
+                    const { data: jobCartData, error: fetchError } = await supabase
+                        .from('job_cart')
+                        .select(`
+                            job_cart_id,
+                            client_id,
+                            event_id,
+                            service_id,
+                            job_cart_status,
+                            created_at,
+                            event:event_id (
+                                event_type,
+                                event_date,
+                                event_location,
+                                event_start_time,
+                                event_end_time
+                            ),
+                            client:client_id (
+                                client_name,
+                                client_surname,
+                                client_email
+                            ),
+                            service:service_id (
+                                service_name,
+                                service_type
+                            )
+                        `)
+                        .eq('job_cart_id', jobCartId)
+                        .single();
+                    
+                    if (!fetchError && jobCartData) {
+                        // Store accepted job cart in localStorage
+                        const acceptedJobCarts = JSON.parse(localStorage.getItem('acceptedJobCarts') || '[]');
+                        
+                        // Check if this job cart is already stored
+                        const existingIndex = acceptedJobCarts.findIndex(jc => jc.job_cart_id === jobCartId);
+                        
+                        if (existingIndex === -1) {
+                            // Add new accepted job cart
+                            acceptedJobCarts.push(jobCartData);
+                            localStorage.setItem('acceptedJobCarts', JSON.stringify(acceptedJobCarts));
+                            console.log('✅ Stored accepted job cart in localStorage:', jobCartData);
+                        }
+                    }
+                    
+                    showMessage("Job cart accepted successfully! Redirecting to quotation page...", "success");
+                } else {
+                    // Handle fake job cart - show success message
+                    showMessage("Job cart accepted! Redirecting to quotation page...", "success");
+                }
+                
+                // Redirect to quotation page after a short delay
+                setTimeout(() => {
+                    window.location.href = `sp-quotation.html?job_cart_id=${jobCartId}`;
+                }, 1500);
+
+            } catch (error) {
+                console.error("Error accepting job cart:", error);
+                showMessage("Error accepting job cart: " + error.message, "error");
+            }
+        }
+
+        async function declineJobCart(jobCartId, isReal = false) {
+            try {
+                if (isReal) {
+                    // Update real job cart in database to 'declined' status
+                    const { error } = await supabase
+                        .from('job_cart')
+                        .update({ 
+                            job_cart_status: 'declined'
+                        })
+                        .eq('job_cart_id', jobCartId);
+
+                    if (error) throw error;
+                    
+                    // Immediately remove the declined job cart from the current view
+                    const declinedCard = document.querySelector(`[onclick*="acceptJobCart('${jobCartId}'"], [onclick*="declineJobCart('${jobCartId}'"]`);
+                    if (declinedCard) {
+                        declinedCard.closest('.col-md-6').remove();
+                        console.log('🗑️ Removed declined job cart from current view');
+                    }
+                    
+                    showMessage("Job cart declined and removed from your view!", "success");
+                } else {
+                    // Handle fake job cart - just show success message
+                    showMessage("Job cart declined!", "success");
+                }
+                
+                // Refresh the job carts count
+                const remainingCards = document.querySelectorAll('.job-cart-card');
+                document.getElementById('job-carts-count').textContent = remainingCards.length;
+                document.getElementById('available-jobs').textContent = remainingCards.length;
+
+            } catch (error) {
+                console.error("Error declining job cart:", error);
+                showMessage("Error declining job cart: " + error.message, "error");
+            }
+        }
+
+
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all nav links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Show selected section
+            const sectionElement = document.getElementById(sectionName + '-section');
+            if (sectionElement) {
+                sectionElement.classList.add('active');
+            } else {
+                console.error('Section element not found:', sectionName + '-section');
+            }
+            
+            // Add active class to the corresponding nav link
+            const activeLink = document.querySelector(`[onclick="showSection('${sectionName}')"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+        }
+
+        // Load active bookings for the service provider
+        async function loadActiveBookings() {
+            try {
+                const container = document.getElementById('active-bookings-container');
+                if (!container) return;
+
+                if (!currentServiceProvider) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">No Service Provider Data</h4>
+                            <p class="text-muted">Please ensure you're logged in as a service provider</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+
+                // Load quotations that are accepted (which means bookings are active)
+                const { data: quotations, error } = await supabase
+                    .from('quotation')
+                    .select(`
+                        quotation_id,
+                        quotation_price,
+                        quotation_status,
+                        quotation_submission_date,
+                        booking:booking_id (
+                            booking_id,
+                            booking_status,
+                            event:event_id (
+                                event_type,
+                                event_date,
+                                event_location,
+                                event_start_time,
+                                event_end_time
+                            ),
+                            client:client_id (
+                                client_name,
+                                client_surname,
+                                client_email
+                            )
+                        ),
+                        job_cart:job_cart_id (
+                            job_cart_id,
+                            service_id,
+                            event_id
+                        )
+                    `)
+                    .eq('service_provider_id', currentServiceProvider.service_provider_id)
+                    .in('quotation_status', ['accepted', 'pending'])
+                    .not('booking_id', 'is', null)
+                    .order('quotation_submission_date', { ascending: false });
+
+                if (error) {
+                    console.error('Error loading active bookings:', error);
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4 class="text-muted">Error Loading Bookings</h4>
+                            <p class="text-muted">Unable to load your active bookings. Please try again later.</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                if (!quotations || quotations.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-calendar-times fa-3x text-muted mb-3"></i>
+                            <h4 class="text-muted">No Active Bookings</h4>
+                            <p class="text-muted">Your accepted quotations will appear here as active bookings</p>
+                        </div>
+                    `;
+                    return;
+                }
+
+                // Display active bookings
+                let bookingsHtml = '<div class="row">';
+                quotations.forEach(quotation => {
+                    if (quotation.booking) {
+                        const booking = quotation.booking;
+                        bookingsHtml += `
+                            <div class="col-md-6 col-lg-4 mb-3">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                            <h6 class="card-title mb-0">${booking.event?.event_type || 'Event'}</h6>
+                                            <span class="badge bg-success">Active</span>
+                                        </div>
+                                        <p class="card-text">
+                                            <strong>Client:</strong> ${booking.client?.client_name || 'Unknown'} ${booking.client?.client_surname || ''}<br>
+                                            <strong>Date:</strong> ${booking.event?.event_date || 'Unknown'}<br>
+                                            <strong>Location:</strong> ${booking.event?.event_location || 'Unknown'}<br>
+                                            <strong>Price:</strong> R ${parseFloat(quotation.quotation_price || 0).toLocaleString()}
+                                        </p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <div class="btn-group w-100" role="group">
+                                            <a href="sp-update-booking.html" class="btn btn-warning btn-sm">
+                                                <i class="fas fa-edit me-1"></i>Update
+                                            </a>
+                                            <a href="sp-cancel-booking.html" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-times me-1"></i>Cancel
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+                bookingsHtml += '</div>';
+
+                container.innerHTML = bookingsHtml;
+                console.log('✅ Loaded', quotations.length, 'active bookings');
+
+            } catch (error) {
+                console.error('Error loading active bookings:', error);
+                const container = document.getElementById('active-bookings-container');
+                if (container) {
+                    container.innerHTML = `
+                        <div class="text-center py-5">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning mb-3"></i>
+                            <h4 class="text-muted">Error Loading Bookings</h4>
+                            <p class="text-muted">Unable to load your active bookings. Please try again later.</p>
+                        </div>
+                    `;
+                }
+            }
+        }
+
+        function updateDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-ZA', options);
+        }
+
+        function showMessage(message, type) {
+            const container = document.getElementById('messages-container');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = type === 'error' ? 'error-message' : 'success-message';
+            messageDiv.textContent = message;
+            
+            container.appendChild(messageDiv);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (messageDiv.parentNode) {
+                    messageDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function logout() {
+            localStorage.removeItem('serviceProviderId');
+            localStorage.removeItem('userType');
+            window.location.href = 'Login.html';
+        }
+
+        // Profile form submission
+        document.getElementById('profile-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Validate contact number
+            const contactValue = document.getElementById('contact').value;
+            if (contactValue && contactValue.length < 10) {
+                showMessage("Contact number must be at least 10 digits long", "error");
+                return;
+            }
+            
+            // Validate required fields
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            const email = document.getElementById('email').value;
+            const location = document.getElementById('location').value;
+            
+            if (!firstName.trim() || !lastName.trim() || !email.trim()) {
+                showMessage("First name, last name, and email are required", "error");
+                return;
+            }
+            
+            if (!location.trim()) {
+                showMessage("Location is required", "error");
+                return;
+            }
+            
+            try {
+                const { error } = await supabase
+                    .from('service_provider')
+                    .update({
+                        service_provider_name: firstName,
+                        service_provider_surname: lastName,
+                        service_provider_email: email,
+                        service_provider_contactno: contactValue,
+                        service_provider_location: location
+                    })
+                    .eq('service_provider_id', serviceProviderId);
+
+                if (error) throw error;
+
+                showMessage("Profile updated successfully!", "success");
+                await loadServiceProviderData(); // Refresh data
+                
+            } catch (error) {
+                console.error("Error updating profile:", error);
+                showMessage("Error updating profile: " + error.message, "error");
+            }
+        });
+
+        // Real-time System Functions
+        async function initializeRealtimeSystem() {
+            try {
+                if (!serviceProviderId || !currentServiceProvider) {
+                    console.log('Service provider not loaded, skipping real-time initialization');
+                    return;
+                }
+
+                // Initialize real-time database sync
+                realtimeSync = new RealtimeDatabaseSync(supabase);
+                const initialized = await realtimeSync.initialize(
+                    'service_provider', 
+                    serviceProviderId, 
+                    currentServiceProvider.service_provider_service_type
+                );
+
+                if (initialized) {
+                    // Set up real-time callbacks
+                    setupRealtimeCallbacks();
+                    console.log('✅ Real-time system initialized for service provider');
+                } else {
+                    console.log('⚠️ Real-time system initialization failed, continuing without real-time features');
+                }
+            } catch (error) {
+                console.error('❌ Failed to initialize real-time system:', error);
+                console.log('⚠️ Continuing without real-time features');
+            }
+        }
+
+        function setupRealtimeCallbacks() {
+            // Job cart changes
+            realtimeSync.onTableChange('job_cart', (changeData) => {
+                console.log('📦 Job cart change detected:', changeData);
+                
+                // Handle all job cart changes (INSERT, UPDATE, DELETE)
+                if (changeData.eventType === 'INSERT') {
+                    console.log('🆕 New job cart created - refreshing list');
+                    loadJobCarts();
+                    showNotification('New job cart available!', 'info', true);
+                    
+                    // Also save to database notification
+                    saveNotificationToDatabase('New job cart available for your service!', 'info');
+                } else if (changeData.eventType === 'UPDATE') {
+                    console.log('🔄 Job cart updated - refreshing list');
+                    loadJobCarts();
+                    showNotification('Job cart updated!', 'info', true);
+                } else if (changeData.eventType === 'DELETE') {
+                    console.log('🗑️ Job cart deleted - refreshing list');
+                    loadJobCarts();
+                    showNotification('Job cart removed!', 'info', true);
+                }
+            });
+
+            // Quotation changes
+            realtimeSync.onTableChange('quotation', (changeData) => {
+                console.log('💰 Quotation change detected:', changeData);
+                if (changeData.eventType === 'INSERT' || changeData.eventType === 'UPDATE') {
+                    console.log('🔄 Quotation updated - refreshing quotations');
+                    loadQuotations(); // Refresh quotations
+                }
+            });
+
+            // Notification changes
+            realtimeSync.onTableChange('notification', (changeData) => {
+                console.log('🔔 Notification change:', changeData);
+                if (changeData.eventType === 'INSERT') {
+                    showNotification(changeData.newRecord.title, changeData.newRecord.type);
+                }
+            });
+        }
+
+        // Job Cart Management Functions - Using the main acceptJobCart function above
+
+        // Using the main rejectJobCart function defined above
+
+        async function uploadQuotation(jobCartId) {
+            try {
+                console.log(`🔍 Preparing quotation upload for job_cart_id: ${jobCartId}`);
+                
+                // Get comprehensive job cart details including min/max budget
+                const { data: jobCart, error: jobCartError } = await supabase
+                    .from('job_cart')
+                    .select(`
+                        job_cart_id, 
+                        service_id, 
+                        client_id, 
+                        event_id, 
+                        job_cart_status,
+                        job_cart_min_price,
+                        job_cart_max_price,
+                        service:service_id (
+                            service_name
+                        ),
+                        event:event_id (
+                            event_type,
+                            event_date,
+                            event_location,
+                            event_start_time,
+                            event_end_time
+                        ),
+                        client:client_id (
+                            client_name,
+                            client_surname,
+                            client_email
+                        )
+                    `)
+                    .eq('job_cart_id', jobCartId)
+                    .single();
+
+                if (jobCartError) {
+                    console.error('Error fetching job cart:', jobCartError);
+                    showMessage('Error fetching job cart details: ' + jobCartError.message, 'error');
+                    return;
+                }
+
+                if (!jobCart) {
+                    showMessage('Job cart not found', 'error');
+                    return;
+                }
+
+                // Store job cart details in localStorage for the quotation upload page
+                const jobCartDetails = {
+                    job_cart_id: jobCart.job_cart_id,
+                    service_name: jobCart.service?.service_name || 'Service',
+                    client_name: `${jobCart.client?.client_name || ''} ${jobCart.client?.client_surname || ''}`.trim(),
+                    client_email: jobCart.client?.client_email || '',
+                    event_type: jobCart.event?.event_type || 'Event',
+                    event_date: jobCart.event?.event_date || '',
+                    event_location: jobCart.event?.event_location || '',
+                    event_start_time: jobCart.event?.event_start_time || '',
+                    event_end_time: jobCart.event?.event_end_time || '',
+                    min_budget: jobCart.job_cart_min_price || 0,
+                    max_budget: jobCart.job_cart_max_price || 0,
+                    service_id: jobCart.service_id,
+                    event_id: jobCart.event_id,
+                    client_id: jobCart.client_id
+                };
+
+                // Store in localStorage for quotation upload page
+                localStorage.setItem('currentJobCartDetails', JSON.stringify(jobCartDetails));
+                localStorage.setItem('currentJobCartId', jobCartId);
+
+                console.log('✅ Job cart details stored for quotation upload:', jobCartDetails);
+
+                // Show budget information if available
+                let budgetInfo = '';
+                if (jobCart.job_cart_min_price > 0 || jobCart.job_cart_max_price > 0) {
+                    const minPrice = jobCart.job_cart_min_price || 0;
+                    const maxPrice = jobCart.job_cart_max_price || 0;
+                    budgetInfo = `\n\n💰 Budget Range: R${minPrice.toLocaleString()} - R${maxPrice.toLocaleString()}`;
+                    
+                    if (minPrice > 0 && maxPrice > 0) {
+                        budgetInfo += `\n📝 Please quote within this range for better chances of acceptance.`;
+                    } else if (minPrice > 0) {
+                        budgetInfo += `\n📝 Client has set a minimum budget of R${minPrice.toLocaleString()}.`;
+                    } else if (maxPrice > 0) {
+                        budgetInfo += `\n📝 Client has set a maximum budget of R${maxPrice.toLocaleString()}.`;
+                    }
+                } else {
+                    budgetInfo = `\n\n⚠️ NO BUDGET SET: Client has not set a budget range. You can quote any reasonable amount.`;
+                }
+
+                // Redirect to dedicated quotation upload page with job cart details
+                showMessage('Redirecting to quotation upload page...', 'info', 2000);
+                
+                setTimeout(() => {
+                    window.location.href = `sp-quotation.html?job_cart_id=${jobCartId}`;
+                }, 1500);
+
+            } catch (error) {
+                console.error('Error preparing quotation upload:', error);
+                showMessage('Error preparing quotation upload: ' + error.message, 'error');
+            }
+        }
+
+        // Enhanced job cart display with action buttons
+        function displayJobCartsWithActions(jobCarts) {
+            const container = document.getElementById('jobCartsContainer');
+            if (!container) return;
+
+            if (!jobCarts || jobCarts.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-4">
+                        <i class="fas fa-inbox fa-3x text-muted mb-3"></i>
+                        <h5 class="text-muted">No Job Carts Available</h5>
+                        <p class="text-muted">New job requests will appear here in real-time</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = jobCarts.map(jobCart => `
+                <div class="card mb-3 job-cart-card" data-job-cart-id="${jobCart.job_cart_id}">
+                    <div class="card-body">
+                        <div class="event-info">
+                            <div class="info-item">
+                                <i class="fas fa-user"></i>
+                                <strong>Client:</strong> ${jobCart.client?.client_name} ${jobCart.client?.client_surname}
+                        </div>
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <strong>Location:</strong> ${jobCart.event?.event_location || 'Location not specified'}
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-calendar"></i>
+                                <strong>Date:</strong> ${jobCart.event?.event_date || 'Date not specified'}
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                <strong>Time:</strong> ${jobCart.event?.event_start_time || 'Time not specified'}
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-flag"></i>
+                                <strong>Event:</strong> ${jobCart.event?.event_type || 'Event'}
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-info-circle"></i>
+                                <strong>Status:</strong> 
+                                <span class="status-badge status-${jobCart.job_cart_status}">${jobCart.job_cart_status}</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-clock"></i>
+                                Event details will be available once booking is confirmed
+                            </div>
+                        </div>
+                        
+                        <div class="job-cart-actions">
+                            <button class="btn btn-accept" onclick="acceptJobCart('${jobCart.job_cart_id}')">
+                                <i class="fas fa-check"></i>Accept
+                                </button>
+                            <button class="btn btn-decline" onclick="rejectJobCart('${jobCart.job_cart_id}')">
+                                <i class="fas fa-times"></i>Decline
+                                </button>
+                            <button class="btn btn-quotation" onclick="uploadQuotation('${jobCart.job_cart_id}')">
+                                <i class="fas fa-upload"></i>Upload Quotation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function getServiceIcon(serviceName) {
+            const icons = {
+                'Photography': 'camera',
+                'Videography': 'video',
+                'DJ Services': 'music',
+                'Catering': 'utensils',
+                'Decoration': 'palette',
+                'Makeup Artist': 'paint-brush',
+                'Hair Styling': 'cut',
+                'Event Planning': 'calendar-alt'
+            };
+            return icons[serviceName] || 'star';
+        }
+
+        function getStatusBadgeClass(status) {
+            const classes = {
+                'pending': 'bg-warning',
+                'accepted': 'bg-success',
+                'rejected': 'bg-danger',
+                'completed': 'bg-info',
+                'draft': 'bg-secondary'
+            };
+            return classes[status] || 'bg-secondary';
+        }
+
+        function viewJobCartDetails(jobCartId) {
+            // Implementation for viewing job cart details
+            showMessage('Job cart details feature coming soon!', 'info');
+        }
+
+        function showNotification(message, type = 'info') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Override the existing loadJobCarts function to use the new display
+        const originalLoadJobCarts = window.loadJobCarts;
+        window.loadJobCarts = async function() {
+            if (originalLoadJobCarts) {
+                await originalLoadJobCarts();
+            }
+            
+            // Also load with real-time data if available
+            if (realtimeSync && currentServiceProvider && typeof realtimeSync.getJobCartsForServiceProvider === 'function') {
+                try {
+                    const result = await realtimeSync.getJobCartsForServiceProvider();
+                    if (result.success) {
+                        displayJobCartsWithActions(result.data);
+                    }
+                } catch (error) {
+                    console.error('Error loading job carts from real-time system:', error);
+                    // Fall back to original method
+                    if (originalLoadJobCarts) {
+                        await originalLoadJobCarts();
+                    }
+                }
+            }
+        };
+
+        // Mobile menu toggle function
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navLinks = document.getElementById('navLinks');
+            const mobileToggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!navLinks.contains(event.target) && !mobileToggle.contains(event.target)) {
+                navLinks.classList.remove('active');
+            }
+        });
+
+        // Notification System Integration
+        let notificationSystemInstance = null;
+
+        // Initialize notification system when page loads
+        async function initializeNotificationSystem() {
+            try {
+                if (window.supabase && currentServiceProvider) {
+                    // Load notification system if not already loaded
+                    if (!window.NotificationSystem) {
+                        const script = document.createElement('script');
+                        script.src = 'js/notification-system.js';
+                        script.onload = () => {
+                            setupNotificationSystem();
+                        };
+                        document.head.appendChild(script);
+                    } else {
+                        setupNotificationSystem();
+                    }
+                }
+            } catch (error) {
+                console.error('Error initializing notification system:', error);
+            }
+        }
+
+        function setupNotificationSystem() {
+            try {
+                if (window.NotificationSystem && window.supabase) {
+                    // Create notification system instance
+                    notificationSystemInstance = new window.NotificationSystem(window.supabase, window.realtimeService);
+                    
+                    // Set current user for notifications
+                    if (notificationSystemInstance.currentUser === null && currentServiceProvider) {
+                        notificationSystemInstance.currentUser = {
+                            id: currentServiceProvider.service_provider_id,
+                            type: 'service_provider',
+                            email: currentServiceProvider.service_provider_email
+                        };
+                        notificationSystemInstance.userType = 'service_provider';
+                    }
+
+                    // Initialize and load notifications
+                    notificationSystemInstance.initialize().then(() => {
+                        console.log('✅ Notification system initialized for service provider');
+                        loadNotificationsForUI();
+                    });
+                }
+            } catch (error) {
+                console.error('Error setting up notification system:', error);
+            }
+        }
+
+        // Load notifications for UI display
+        async function loadNotificationsForUI() {
+            try {
+                if (currentServiceProvider) {
+                    const { data: notifications, error } = await supabase
+                        .from('notification')
+                        .select('*')
+                        .eq('user_id', currentServiceProvider.service_provider_id)
+                        .eq('user_type', 'service_provider')
+                        .order('created_at', { ascending: false })
+                        .limit(20);
+
+                    if (error) {
+                        console.warn('Could not load notifications from database:', error);
+                        // Continue without throwing - this allows the system to work even if notifications table doesn't exist yet
+                        displayNotificationsInUI([]);
+                        updateNotificationBadge([]);
+                        return;
+                    }
+
+                    displayNotificationsInUI(notifications || []);
+                    updateNotificationBadge(notifications || []);
+                }
+            } catch (error) {
+                console.error('Error loading notifications:', error);
+                // Fallback to empty state
+                displayNotificationsInUI([]);
+                updateNotificationBadge([]);
+            }
+        }
+
+        // Display notifications in the dropdown UI
+        function displayNotificationsInUI(notifications) {
+            const notificationsList = document.getElementById('notifications-list');
+            if (!notificationsList) return;
+
+            if (notifications.length === 0) {
+                notificationsList.innerHTML = `
+                    <li class="dropdown-item-text text-center text-muted">
+                        <i class="fas fa-bell-slash"></i><br>
+                        No notifications yet
+                    </li>
+                `;
+                return;
+            }
+
+            notificationsList.innerHTML = notifications.map(notification => `
+                <li class="dropdown-item notification-item ${!notification.is_read ? 'bg-light' : ''}" 
+                    data-notification-id="${notification.notification_id}">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <div class="fw-bold text-dark">${notification.title || notification.notification_title || 'Notification'}</div>
+                            <div class="text-muted small">${notification.message || notification.notification_message || ''}</div>
+                            <div class="text-muted smaller">
+                                ${formatNotificationTime(notification.created_at)}
+                            </div>
+                        </div>
+                        ${!notification.is_read ? '<span class="badge bg-primary rounded-pill ms-2" style="font-size: 0.6rem;">New</span>' : ''}
+                    </div>
+                </li>
+            `).join('');
+
+            // Add click handlers
+            addNotificationClickHandlers();
+        }
+
+        // Update notification badge
+        function updateNotificationBadge(notifications) {
+            const unreadCount = notifications.filter(n => !n.is_read).length;
+            const badges = document.querySelectorAll('.notification-badge');
+            
+            badges.forEach(badge => {
+                if (unreadCount > 0) {
+                    badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                    badge.style.display = 'block';
+                } else {
+                    badge.style.display = 'none';
+                }
+            });
+
+            // Also update the count in the dashboard
+            const countElement = document.getElementById('notifications-count');
+            if (countElement) {
+                countElement.textContent = unreadCount;
+            }
+        }
+
+        // Add click handlers to notifications
+        function addNotificationClickHandlers() {
+            const notificationItems = document.querySelectorAll('.notification-item');
+            notificationItems.forEach(item => {
+                item.addEventListener('click', async () => {
+                    const notificationId = item.dataset.notificationId;
+                    if (notificationId) {
+                        await markNotificationAsRead(notificationId);
+                    }
+                });
+            });
+        }
+
+        // Mark notification as read
+        async function markNotificationAsRead(notificationId) {
+            try {
+                if (!currentServiceProvider) return;
+
+                const { error } = await supabase
+                    .from('notification')
+                    .update({ 
+                        is_read: true, 
+                        read_at: new Date().toISOString() 
+                    })
+                    .eq('notification_id', notificationId)
+                    .eq('user_id', currentServiceProvider.service_provider_id);
+
+                if (error) {
+                    console.warn('Could not mark notification as read:', error);
+                    return;
+                }
+
+                // Update UI immediately for better UX
+                const notificationItem = document.querySelector(`[data-notification-id="${notificationId}"]`);
+                if (notificationItem) {
+                    notificationItem.classList.remove('bg-light');
+                    const badge = notificationItem.querySelector('.badge');
+                    if (badge) badge.remove();
+                }
+
+                // Refresh the full list after a short delay
+                setTimeout(() => {
+                    loadNotificationsForUI();
+                }, 300);
+            } catch (error) {
+                console.error('Error marking notification as read:', error);
+            }
+        }
+
+        // Mark all notifications as read
+        async function markAllNotificationsAsRead() {
+            try {
+                if (!currentServiceProvider) return;
+
+                const { error } = await supabase
+                    .from('notification')
+                    .update({ 
+                        is_read: true, 
+                        read_at: new Date().toISOString() 
+                    })
+                    .eq('user_id', currentServiceProvider.service_provider_id)
+                    .eq('user_type', 'service_provider')
+                    .eq('is_read', false);
+
+                if (error) {
+                    console.warn('Could not mark all notifications as read:', error);
+                    return;
+                }
+
+                // Update UI immediately
+                updateNotificationBadge([]);
+                
+                // Refresh the full list
+                setTimeout(() => {
+                    loadNotificationsForUI();
+                }, 300);
+            } catch (error) {
+                console.error('Error marking all notifications as read:', error);
+            }
+        }
+
+        // Format notification time
+        function formatNotificationTime(createdAt) {
+            try {
+                const date = new Date(createdAt);
+                const now = new Date();
+                const diffMs = now - date;
+                const diffMins = Math.floor(diffMs / 60000);
+                const diffHours = Math.floor(diffMins / 60);
+                const diffDays = Math.floor(diffHours / 24);
+
+                if (diffMins < 1) return 'Just now';
+                if (diffMins < 60) return `${diffMins}m ago`;
+                if (diffHours < 24) return `${diffHours}h ago`;
+                if (diffDays < 7) return `${diffDays}d ago`;
+                
+                return date.toLocaleDateString();
+            } catch (error) {
+                return 'Recently';
+            }
+        }
+
+        // Enhanced showNotification function to also save to database
+        window.showNotification = function(message, type = 'info', saveToDatabase = true) {
+            // Show the existing UI notification
+            const notification = document.createElement('div');
+            notification.className = `alert alert-${type === 'error' ? 'danger' : type} alert-dismissible fade show position-fixed`;
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Auto remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+
+            // Save to database if requested and user is logged in
+            if (saveToDatabase && currentServiceProvider) {
+                saveNotificationToDatabase(message, type);
+            }
+        };
+
+        // Save notification to database
+        async function saveNotificationToDatabase(message, type) {
+            try {
+                if (!currentServiceProvider) return;
+
+                const { error } = await supabase
+                    .from('notification')
+                    .insert({
+                        user_id: currentServiceProvider.service_provider_id,
+                        user_type: 'service_provider',
+                        title: type === 'error' ? 'Error' : type === 'success' ? 'Success' : 'Info',
+                        message: message,
+                        type: type,
+                        is_read: false
+                    });
+
+                if (error) {
+                    console.warn('Could not save notification to database:', error);
+                    return; // Don't throw - allow the UI notification to still show
+                }
+
+                // Refresh notifications after a short delay
+                setTimeout(() => {
+                    loadNotificationsForUI();
+                }, 500);
+            } catch (error) {
+                console.error('Error saving notification to database:', error);
+            }
+        }
+
+        // Initialize notification system after dashboard loads
+        setTimeout(() => {
+            initializeNotificationSystem();
+        }, 1000);
+    </script>
+    
+    <!-- Notification System -->
+    <script src="js/notification-system.js"></script>
+    
+    <!-- Navigation JavaScript -->
+    <script src="js/navigation.js"></script>
+</body>
+</html>

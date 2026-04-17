@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload Quotation</title>
+  <link rel="stylesheet" href="sp-quotation.css">
+  <!-- Font Awesome for icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  
+  <!-- Additional CSS to ensure content is visible -->
+  <style>
+    .job-cart-details-section {
+      margin: 20px 0;
+      padding: 20px;
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+    }
+    
+    .job-cart-info h3 {
+      color: #0d6efd;
+      margin-bottom: 15px;
+    }
+    
+    .job-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+    
+    .detail-item {
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .detail-item.full-width {
+      grid-column: 1 / -1;
+    }
+    
+    .detail-item label {
+      font-weight: bold;
+      color: #495057;
+      margin-bottom: 5px;
+    }
+    
+    .detail-item span {
+      color: #212529;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #495057;
+    }
+    
+    .form-group select,
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ced4da;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-right: 10px;
+    }
+    
+    .upload-btn {
+      background-color: #0d6efd;
+      color: white;
+    }
+    
+    /* File Validation Styles */
+    .file-validation-status {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    
+    .file-validation-status.valid {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .file-validation-status.invalid {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .file-hash-display {
+      margin-top: 5px;
+      padding: 5px;
+      background-color: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 3px;
+      font-family: monospace;
+      font-size: 12px;
+      color: #6c757d;
+    }
+    
+    .confirm-btn {
+      background-color: #198754;
+      color: white;
+    }
+    
+    .confirm-btn:disabled {
+      background-color: #6c757d;
+      cursor: not-allowed;
+    }
+    
+    #message {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+  <nav class="navbar">
+    <a href="index.html" class="logo">
+      <img src="logo.jpeg" alt="Logo" />
+      Bonica
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="service-provider-dashboard.html">Dashboard</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Bookings</a></li>
+      <li><a href="#">Help</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+      <div></div><div></div><div></div>
+    </div>
+  </nav>
+
+<main>
+  <div class="quotation-container">
+    <div style="margin-bottom: 1rem;">
+      <a href="service-provider-dashboard.html" style="color: #0d6efd; text-decoration: none;">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+      </a>
+    </div>
+    <h2> Upload Quotation</h2>
+
+    <form id="quotationForm">
+    <!-- Job Cart Dropdown -->
+     <div class="form-group">
+    <label for="job_cart_select">Select Accepted Job Cart:</label>
+    <select id="job_cart_select" name="job_cart_id" required>
+    <option value="">-- Select Job Cart --</option>
+    <!-- Job carts will be loaded dynamically from database -->
+    </select>
+    <small class="form-text text-muted">Only accepted job carts are available for quotation submission.</small>
+  </div>
+
+      <div class="form-group">
+        <label for="quotation_price">Quotation Price</label>
+        <input type="number" id="quotation_price" name="quotation_price" placeholder="R 0.00" required>
+      </div>
+
+      <div class="form-group">
+        <label for="quotation_details">Quotation Details</label>
+        <textarea id="quotation_details" name="quotation_details" placeholder="e.g., Catering for 50 guests" required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="quotation_file">Select Quotation File</label>
+        <input type="file" id="quotation_file" name="quotation_file" accept=".pdf,.docx,.doc" required onchange="validateFileUpload(this)">
+        <small>Accepted: PDF, DOC, DOCX (Max 10MB)</small>
+        <div id="file-validation-status" class="file-validation-status" style="display: none;"></div>
+        <div id="file-hash-display" class="file-hash-display" style="display: none;"></div>
+      </div>
+
+      <button type="button" class="btn upload-btn" onclick="submitQuotation()"> Upload</button>
+    </form>
+
+    <p id="message"></p>
+  </div>
+</main>
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- Universal Form Validation -->
+  <script src="js/form-validation.js"></script>
+  <script src="js/universal-validation-init.js"></script>
+
+  <!-- Notification Service -->
+  <script src="js/notification-service.js"></script>
+
+  <!-- IMMEDIATE CONTENT DISPLAY SCRIPT -->
+  <script>
+    // Ensure content shows immediately - no JavaScript dependencies
+    console.log('⚡ QUOTATION PAGE: Ensuring content displays immediately...');
+    
+    // Initialize Supabase client for real-time functionality
+    const SUPABASE_URL = "https://spudtrptbyvwyhvistdf.supabase.co";
+    const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwdWR0cnB0Ynl2d3lodmlzdGRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU2OTk4NjgsImV4cCI6MjA3MTI3NTg2OH0.GBo-RtgbRZCmhSAZi0c5oXynMiJNeyrs0nLsk3CaV8A";
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    
+    // Real-time subscription for job cart updates
+    let jobCartChannel = null;
+    
+    // Show job cart details for first option immediately
+    document.addEventListener('DOMContentLoaded', function() {
+    console.log('✅ QUOTATION PAGE: DOM ready, loading job carts for service provider...');
+    
+    // First, load accepted job carts from database, then from localStorage
+    loadAllJobCartsForServiceProvider();
+    
+    // Set up real-time subscription for updates
+    setupRealtimeSubscription();
+      // Check if job_cart_id is provided in URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const jobCartId = urlParams.get('job_cart_id');
+      
+      if (jobCartId) {
+        console.log('🎯 Found job_cart_id in URL:', jobCartId);
+        // Pre-select the job cart if it exists in the dropdown
+        const jobCartSelect = document.getElementById('job_cart_select');
+        if (jobCartSelect) {
+          const option = jobCartSelect.querySelector(`option[value="${jobCartId}"]`);
+          if (option) {
+            jobCartSelect.value = jobCartId;
+            console.log('✅ Pre-selected job cart:', jobCartId);
+            
+            // Show details for selected job cart
+            if (option.dataset.jobDetails) {
+              const jobDetails = JSON.parse(option.dataset.jobDetails);
+              showJobCartDetailsImmediate(jobDetails);
+            }
+          } else {
+            console.log('⚠️ Job cart not found in dropdown, will load dynamically');
+            // Load job cart details from database
+            loadJobCartDetailsFromDB(jobCartId);
+          }
+        }
+      } else {
+        console.log('📋 No job_cart_id provided, showing first option...');
+        // Default behavior - show first job cart
+      const jobCartSelect = document.getElementById('job_cart_select');
+      if (jobCartSelect && jobCartSelect.options.length > 1) {
+        jobCartSelect.selectedIndex = 1;
+        
+        const firstOption = jobCartSelect.options[1];
+        if (firstOption && firstOption.dataset.jobDetails) {
+          const jobDetails = JSON.parse(firstOption.dataset.jobDetails);
+          showJobCartDetailsImmediate(jobDetails);
+        }
+      }
+      }
+    });
+      
+    console.log('✅ QUOTATION PAGE: Content should now be visible!');
+    
+    // Simple function to show job cart details immediately
+    function showJobCartDetailsImmediate(jobDetails) {
+      console.log('📋 Showing job details:', jobDetails);
+      
+      // Remove existing details if any
+      const existingDetails = document.getElementById('job-cart-details');
+      if (existingDetails) {
+        existingDetails.remove();
+      }
+      
+      // Create job cart details section
+      const detailsSection = document.createElement('div');
+      detailsSection.id = 'job-cart-details';
+      detailsSection.className = 'job-cart-details-section';
+      detailsSection.innerHTML = `
+        <div class="job-cart-info">
+          <h3><i class="fas fa-info-circle"></i> Job Details</h3>
+          <div class="job-details-grid">
+            <div class="detail-item">
+              <label>Event:</label>
+              <span>${jobDetails.eventName}</span>
+            </div>
+            <div class="detail-item">
+              <label>Date:</label>
+              <span>${new Date(jobDetails.eventDate).toLocaleDateString()}</span>
+            </div>
+            <div class="detail-item">
+              <label>Time:</label>
+              <span>${jobDetails.startTime && jobDetails.endTime ? 
+                `${jobDetails.startTime} - ${jobDetails.endTime}` : 
+                (jobDetails.startTime || jobDetails.endTime || 'Time not specified')}</span>
+            </div>
+            <div class="detail-item">
+              <label>Location:</label>
+              <span>${jobDetails.eventLocation}</span>
+            </div>
+            <div class="detail-item">
+              <label>Client:</label>
+              <span>${jobDetails.clientName}</span>
+            </div>
+            <div class="detail-item full-width">
+              <label>Requirements:</label>
+              <span>${jobDetails.jobDetails}</span>
+            </div>
+            ${(jobDetails.minPrice && jobDetails.minPrice > 0) || (jobDetails.maxPrice && jobDetails.maxPrice > 0) ? `
+            <div class="detail-item full-width" style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin-top: 15px; border: 2px solid #28a745;">
+              <label style="color: #28a745; font-weight: bold; font-size: 1.1em;"><i class="fas fa-wallet"></i> CLIENT BUDGET RANGE:</label>
+              <div style="color: #28a745; font-size: 1.3em; font-weight: bold; margin: 8px 0;">
+                ${jobDetails.minPrice && jobDetails.minPrice > 0 && jobDetails.maxPrice && jobDetails.maxPrice > 0 ? 
+                  `R${jobDetails.minPrice} - R${jobDetails.maxPrice}` :
+                  jobDetails.minPrice && jobDetails.minPrice > 0 ? 
+                    `R${jobDetails.minPrice}+ (minimum)` :
+                    jobDetails.maxPrice && jobDetails.maxPrice > 0 ? 
+                      `Up to R${jobDetails.maxPrice} (maximum)` :
+                      'Budget range not specified'
+                }
+              </div>
+              <small style="color: #6c757d; font-style: italic;">
+                ${jobDetails.minPrice && jobDetails.minPrice > 0 && jobDetails.maxPrice && jobDetails.maxPrice > 0 ? 
+                  '<i class="fas fa-info-circle"></i> Please quote within this budget range' :
+                  jobDetails.minPrice && jobDetails.minPrice > 0 ? 
+                    '<i class="fas fa-info-circle"></i> Please quote at least this amount' :
+                    '<i class="fas fa-info-circle"></i> Please quote within this maximum amount'
+                }
+              </small>
+            </div>
+            ` : `
+            <div class="detail-item full-width" style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 15px; border: 2px solid #ffc107;">
+              <label style="color: #856404; font-weight: bold;"><i class="fas fa-exclamation-triangle"></i> NO BUDGET SET:</label>
+              <div style="color: #856404; font-size: 1.1em; margin: 8px 0;">Client has not set a budget range</div>
+              <small style="color: #6c757d; font-style: italic;">You can quote any reasonable amount</small>
+            </div>
+            `}
+          </div>
+        </div>
+      `;
+      
+      // Insert after the job cart select dropdown
+      const formGroup = document.getElementById('job_cart_select').closest('.form-group');
+      if (formGroup) {
+        formGroup.parentNode.insertBefore(detailsSection, formGroup.nextSibling);
+      }
+      
+      console.log('✅ Job details displayed!');
+    }
+    
+    // Function to load job cart details from database
+    async function loadJobCartDetailsFromDB(jobCartId) {
+      try {
+        console.log('🔍 Loading job cart details from database for:', jobCartId);
+        
+        // Initialize Supabase client
+        const SUPABASE_URL = "https://spudtrptbyvwyhvistdf.supabase.co";
+        const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNwdWR0cnB0Ynl2d3lodmlzdGRmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU2OTk4NjgsImV4cCI6MjA3MTI3NTg2OH0.GBo-RtgbRZCmhSAZi0c5oXynMiJNeyrs0nLsk3CaV8A";
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Load job cart details with related data
+        const { data: jobCart, error } = await supabase
+          .from('job_cart')
+          .select(`
+            job_cart_id,
+            client_id,
+            event_id,
+            service_id,
+            job_cart_status,
+            job_cart_min_price,
+            job_cart_max_price,
+            event:event_id (
+              event_type,
+              event_date,
+              event_location,
+              event_start_time,
+              event_end_time
+            ),
+            client:client_id (
+              client_name,
+              client_surname,
+              client_email
+            ),
+            service:service_id (
+              service_name,
+              service_type
+            )
+          `)
+          .eq('job_cart_id', jobCartId)
+          .single();
+
+        if (error) {
+          console.error('Error loading job cart:', error);
+          return;
+        }
+
+        if (jobCart) {
+          // Create job details object
+          const jobDetails = {
+            eventName: jobCart.event?.event_type || 'Event',
+            eventDate: jobCart.event?.event_date || 'Date not specified',
+            eventLocation: jobCart.event?.event_location || 'Location not specified',
+            clientName: `${jobCart.client?.client_name || 'Unknown'} ${jobCart.client?.client_surname || ''}`,
+            jobDetails: `${jobCart.service?.service_name || 'Service'} for ${jobCart.event?.event_type || 'event'} on ${jobCart.event?.event_date || 'date'} at ${jobCart.event?.event_location || 'location'}`,
+            status: jobCart.job_cart_status || 'pending',
+            minPrice: jobCart.job_cart_min_price,
+            maxPrice: jobCart.job_cart_max_price
+          };
+
+
+          // Show the job cart details
+          showJobCartDetailsImmediate(jobDetails);
+          
+          // Add option to dropdown if it doesn't exist
+          const jobCartSelect = document.getElementById('job_cart_select');
+          if (jobCartSelect) {
+            const existingOption = jobCartSelect.querySelector(`option[value="${jobCartId}"]`);
+            if (!existingOption) {
+              const newOption = document.createElement('option');
+              newOption.value = jobCartId;
+              newOption.textContent = `${jobCart.service?.service_name || 'Service'} - ${jobDetails.eventName} (${jobDetails.eventDate}) - ${jobDetails.clientName}`;
+              newOption.dataset.jobDetails = JSON.stringify(jobDetails);
+              jobCartSelect.appendChild(newOption);
+              jobCartSelect.value = jobCartId;
+            }
+          }
+          
+          console.log('✅ Job cart details loaded from database');
+        }
+      } catch (error) {
+        console.error('Error loading job cart details from database:', error);
+      }
+    }
+
+    // Function to load all job carts for service provider (simple version)
+    async function loadAllJobCartsForServiceProvider() {
+      try {
+        console.log('🔍 Loading all job carts for service provider...');
+        
+        // Just reload from localStorage - the accepted job carts are already stored there
+        // This function is called when we need to refresh the data
+        loadAcceptedJobCartsFromLocalStorage();
+        
+        console.log('✅ Job carts reloaded from localStorage');
+
+      } catch (error) {
+        console.error('❌ Error in loadAllJobCartsForServiceProvider:', error);
+      }
+    }
+
+    // Function to load accepted job carts from localStorage
+    function loadAcceptedJobCartsFromLocalStorage() {
+      try {
+        console.log('🔍 Loading accepted job carts from localStorage...');
+        
+        // Get accepted job carts from localStorage
+        const acceptedJobCarts = JSON.parse(localStorage.getItem('acceptedJobCarts') || '[]');
+        
+        console.log('📊 Found', acceptedJobCarts.length, 'accepted job carts in localStorage');
+        
+        // Populate the dropdown with accepted job carts
+        const jobCartSelect = document.getElementById('job_cart_select');
+        if (jobCartSelect) {
+          // Clear existing options
+          jobCartSelect.innerHTML = '<option value="">-- Select Job Cart --</option>';
+          
+          if (acceptedJobCarts && acceptedJobCarts.length > 0) {
+            acceptedJobCarts.forEach(jobCart => {
+              const option = document.createElement('option');
+              option.value = jobCart.job_cart_id;
+              
+              const eventName = jobCart.event?.event_type || 'Event';
+              const eventDate = jobCart.event?.event_date || 'Date not specified';
+              const clientName = `${jobCart.client?.client_name || 'Unknown'} ${jobCart.client?.client_surname || ''}`;
+              
+              option.textContent = `${jobCart.service?.service_name || 'Service'} - ${eventName} (${eventDate}) - ${clientName}`;
+              
+              // Store job details in dataset
+              const jobDetails = {
+                eventName: eventName,
+                eventDate: eventDate,
+                eventLocation: jobCart.event?.event_location || 'Location not specified',
+                clientName: clientName,
+                jobDetails: `${jobCart.service?.service_name || 'Service'} for ${eventName} on ${eventDate} at ${jobCart.event?.event_location || 'location'}`,
+                startTime: jobCart.event?.event_start_time || 'Time not specified',
+                endTime: jobCart.event?.event_end_time || 'Time not specified',
+                status: jobCart.job_cart_status || 'accepted',
+                minPrice: jobCart.job_cart_min_price,
+                maxPrice: jobCart.job_cart_max_price
+              };
+
+              
+              option.dataset.jobDetails = JSON.stringify(jobDetails);
+              jobCartSelect.appendChild(option);
+            });
+            
+            console.log('✅ Loaded', acceptedJobCarts.length, 'accepted job carts from localStorage');
+          } else {
+            console.log('📭 No accepted job carts found in localStorage');
+            jobCartSelect.innerHTML = '<option value="">No accepted job carts found</option>';
+          }
+        }
+      } catch (error) {
+        console.error('Error loading accepted job carts from localStorage:', error);
+      }
+    }
+    
+    // Set up real-time subscription for job cart updates
+    function setupRealtimeSubscription() {
+      try {
+        console.log('🔄 Setting up real-time subscription for job cart updates...');
+        
+        // Subscribe to job_cart table changes
+        jobCartChannel = supabase
+          .channel('job_cart_changes')
+          .on(
+            'postgres_changes',
+            {
+              event: '*', // Listen to all changes (INSERT, UPDATE, DELETE)
+              schema: 'public',
+              table: 'job_cart'
+            },
+            (payload) => {
+              console.log('📡 Real-time job cart update received:', payload);
+              
+              // Reload job carts when there are changes
+              loadAllJobCartsForServiceProvider();
+            }
+          )
+          .subscribe((status) => {
+            console.log('📡 Real-time subscription status:', status);
+          });
+          
+        console.log('✅ Real-time subscription established');
+      } catch (error) {
+        console.error('❌ Error setting up real-time subscription:', error);
+      }
+    }
+    
+    // Clean up subscription when page is unloaded
+    window.addEventListener('beforeunload', function() {
+      if (jobCartChannel) {
+        console.log('🧹 Cleaning up real-time subscription...');
+        supabase.removeChannel(jobCartChannel);
+      }
+    });
+    
+    // File validation variables
+    let validatedFile = null;
+    let fileHash = null;
+    
+    // File validation function
+    async function validateFileUpload(input) {
+      const file = input.files[0];
+      const statusDiv = document.getElementById('file-validation-status');
+      const hashDiv = document.getElementById('file-hash-display');
+      
+      if (!file) {
+        statusDiv.style.display = 'none';
+        hashDiv.style.display = 'none';
+        validatedFile = null;
+        fileHash = null;
+        return;
+      }
+      
+      // Validate file type
+      const allowedTypes = [
+        'application/pdf',
+        'application/msword',
+        'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+      ];
+      
+      if (!allowedTypes.includes(file.type)) {
+        showFileValidationStatus('invalid', `Invalid file type: ${file.type}. Only PDF and Word documents are allowed.`);
+        validatedFile = null;
+        fileHash = null;
+        return;
+      }
+      
+      // Validate file size (max 10MB)
+      const maxSize = 10 * 1024 * 1024; // 10MB in bytes
+      if (file.size > maxSize) {
+        showFileValidationStatus('invalid', `File size (${formatFileSize(file.size)}) exceeds maximum allowed size of 10MB.`);
+        validatedFile = null;
+        fileHash = null;
+        return;
+      }
+      
+      // Minimum file size (1KB)
+      if (file.size < 1024) {
+        showFileValidationStatus('invalid', `File size (${formatFileSize(file.size)}) is too small. Minimum file size is 1KB.`);
+        validatedFile = null;
+        fileHash = null;
+        return;
+      }
+      
+      try {
+        // Generate file hash for integrity checking
+        fileHash = await generateFileHash(file);
+        
+        // Store validated file
+        validatedFile = {
+          file: file,
+          size: file.size,
+          type: file.type,
+          hash: fileHash,
+          name: file.name
+        };
+        
+        showFileValidationStatus('valid', `✅ File validated successfully! Size: ${formatFileSize(file.size)}`);
+        showFileHash(fileHash);
+        
+        console.log('✅ File validation successful:', validatedFile);
+        
+      } catch (error) {
+        console.error('❌ File validation error:', error);
+        showFileValidationStatus('invalid', `File validation failed: ${error.message}`);
+        validatedFile = null;
+        fileHash = null;
+      }
+    }
+    
+    // Show file validation status
+    function showFileValidationStatus(status, message) {
+      const statusDiv = document.getElementById('file-validation-status');
+      statusDiv.className = `file-validation-status ${status}`;
+      statusDiv.textContent = message;
+      statusDiv.style.display = 'block';
+    }
+    
+    // Show file hash
+    function showFileHash(hash) {
+      const hashDiv = document.getElementById('file-hash-display');
+      hashDiv.textContent = `File Hash: ${hash}`;
+      hashDiv.style.display = 'block';
+    }
+    
+    // Generate file hash using Web Crypto API
+    async function generateFileHash(file) {
+      const buffer = await file.arrayBuffer();
+      const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+      return hashHex;
+    }
+    
+    // Format file size for display
+    function formatFileSize(bytes) {
+      if (bytes === 0) return '0 Bytes';
+      const k = 1024;
+      const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+      const i = Math.floor(Math.log(bytes) / Math.log(k));
+      return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+    }
+    
+    // Validate file path format
+    function validateFilePath(providerId, jobCartId) {
+      const timestamp = Date.now();
+      const fileExtension = validatedFile.type.includes('pdf') ? 'pdf' : 
+                           validatedFile.type.includes('word') ? 'doc' : 'docx';
+      
+      return `/quotations/${providerId}_${jobCartId}_${timestamp}.${fileExtension}`;
+    }
+    
+    // Handle quotation submission with real-time updates
+    async function submitQuotation() {
+      try {
+        const jobCartId = document.getElementById('job_cart_select').value;
+        const price = document.getElementById('quotation_price').value;
+        const details = document.getElementById('quotation_details').value;
+        
+        if (!jobCartId || !price || !details) {
+          alert('Please fill in all fields');
+          return;
+        }
+        
+        // Validate file upload
+        if (!validatedFile) {
+          alert('Please upload a valid quotation file');
+          return;
+        }
+        
+        // Get current service provider from individual localStorage fields
+        const serviceProviderId = localStorage.getItem('serviceProviderId');
+        if (!serviceProviderId) {
+          alert('Service provider not found. Please log in again.');
+          return;
+        }
+        
+        // Validate service provider ID format (should be UUID)
+        if (!serviceProviderId.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
+          alert('Invalid service provider ID format. Please log in again.');
+          return;
+        }
+        
+        const currentServiceProvider = {
+          service_provider_id: serviceProviderId,
+          service_provider_name: localStorage.getItem('serviceProviderName') || 'Service Provider',
+          service_provider_surname: localStorage.getItem('serviceProviderSurname') || '',
+          service_provider_email: localStorage.getItem('serviceProviderEmail') || '',
+          service_provider_contact: localStorage.getItem('serviceProviderContact') || '',
+          service_provider_location: localStorage.getItem('serviceProviderLocation') || '',
+          service_provider_type: localStorage.getItem('serviceProviderType') || ''
+        };
+        
+        // Validate job cart ID format (should be UUID)
+        if (!jobCartId.match(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i)) {
+          alert('Invalid job cart ID format. Please select a valid job cart.');
+          return;
+        }
+        
+        console.log('📤 Submitting quotation...', { jobCartId, price, details });
+        
+        // Upload file to Supabase Storage
+        console.log('📤 Uploading quotation file to Supabase Storage...');
+        
+        let filePath = null;
+        let publicUrl = null;
+        
+        try {
+          // Generate unique file name with timestamp
+          const fileName = validatedFile.name;
+          const timestamp = Date.now();
+          const sanitizedFileName = fileName.replace(/[^a-zA-Z0-9.-]/g, '_');
+          const storageFileName = `quotations/${timestamp}_${sanitizedFileName}`;
+          
+          console.log('📤 Uploading file:', storageFileName);
+          
+          // Upload file to Supabase Storage
+          const { error: storageError } = await supabase
+            .storage
+            .from('quotations')
+            .upload(storageFileName, validatedFile.file);
+          
+          if (storageError) {
+            console.error('❌ Storage upload error:', storageError);
+            throw new Error(`File upload failed: ${storageError.message}`);
+          }
+          
+          // Get public URL for the uploaded file
+          const { data: publicUrlData } = supabase
+            .storage
+            .from('quotations')
+            .getPublicUrl(storageFileName);
+          
+          filePath = storageFileName;
+          publicUrl = publicUrlData.publicUrl;
+          
+          console.log('✅ File uploaded successfully:', {
+            fileName: storageFileName,
+            publicUrl: publicUrl,
+            size: validatedFile.size
+          });
+          
+        } catch (uploadError) {
+          console.error('❌ File upload failed:', uploadError);
+          alert(`File upload failed: ${uploadError.message}`);
+          return;
+        }
+        
+        // Prepare quotation data with proper validation and error checking
+        const quotationData = {
+          service_provider_id: currentServiceProvider.service_provider_id,
+          job_cart_id: jobCartId,
+          quotation_price: parseFloat(price) || 0,
+          quotation_details: details || '',
+          quotation_file_path: filePath, // Store the storage path
+          quotation_file_name: validatedFile.name,
+          quotation_file_size: validatedFile.size,
+          quotation_file_type: validatedFile.type,
+          quotation_file_hash: validatedFile.hash,
+          quotation_file_validated: true, // Set to true since file was uploaded successfully
+          quotation_submission_date: new Date().toISOString().split('T')[0],
+          quotation_submission_time: new Date().toTimeString().split(' ')[0],
+          quotation_status: 'pending'
+        };
+        
+        // Validate required fields
+        if (!quotationData.service_provider_id) {
+          throw new Error('Service provider ID is missing');
+        }
+        if (!quotationData.job_cart_id) {
+          throw new Error('Job cart ID is missing');
+        }
+        if (!quotationData.quotation_price || quotationData.quotation_price <= 0) {
+          throw new Error('Invalid quotation price');
+        }
+        
+        console.log('📋 Quotation data to insert:', quotationData);
+        
+        const { data, error } = await supabase
+          .from('quotation')
+          .insert([quotationData])
+          .select();
+        
+        if (error) {
+          console.error('❌ Error submitting quotation:', error);
+          console.error('❌ Error details:', JSON.stringify(error, null, 2));
+          console.error('❌ Quotation data that failed:', quotationData);
+          alert('Error submitting quotation: ' + error.message + '\n\nCheck console for details.');
+          return;
+        }
+        
+        console.log('✅ Quotation submitted successfully:', data);
+        
+        // Send notification to client about new quotation
+        if (window.NotificationService && jobDetails.clientId) {
+            const notificationService = new window.NotificationService(supabase);
+            await notificationService.notifyClientQuotationReceived(
+                jobDetails.clientId,
+                currentServiceProvider.service_provider_name + ' ' + currentServiceProvider.service_provider_surname,
+                jobDetails.serviceName,
+                price
+            );
+        }
+        
+        alert(`Quotation submitted successfully!\n\nFile uploaded: ${validatedFile.name}\nFile size: ${formatFileSize(validatedFile.size)}\nRedirecting to dashboard...`);
+        
+        // Clear form
+        document.getElementById('quotation_price').value = '';
+        document.getElementById('quotation_details').value = '';
+        document.getElementById('quotation_file').value = '';
+        
+        // Clear file validation
+        document.getElementById('file-validation-status').style.display = 'none';
+        document.getElementById('file-hash-display').style.display = 'none';
+        validatedFile = null;
+        fileHash = null;
+        
+        // Redirect to service provider dashboard
+        setTimeout(() => {
+          window.location.href = 'service-provider-dashboard.html';
+        }, 1500);
+        
+      } catch (error) {
+        console.error('❌ Error submitting quotation:', error);
+        alert('Error submitting quotation: ' + error.message);
+      }
+    }
+    
+    // Make functions globally available
+    window.showJobCartDetailsImmediate = showJobCartDetailsImmediate;
+    window.submitQuotation = submitQuotation;
+  </script>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <section>
+      <h2>Get In Touch</h2>
+      <dl class="alt">
+        <dt>Address</dt><dd>Joriseen Street, Johannesburg</dd>
+        <dt>Phone</dt><dd>076 244 9990</dd>
+        <dt>Email</dt><dd><a href="mailto:Bonica@gmail.com">Bonica@gmail.com</a></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Quick Links</h2>
+      <ul class="divided">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Our Services</a></li>
+        <li><a href="#">Terms & Conditions</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Follow Us</h2>
+      <ul class="icons">
+        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+        <li><a href="#"><i class="fab fa-youtube"></i></a></li>
+      </ul>
+    </section>
+
+    <p class="copyright">&copy; 2025 Bonica Event Booking System</p>
+  </footer>
+
+    <!-- JavaScript -->
+  <script>
+    // Navbar toggle
+    const hamburger = document.getElementById("hamburger");
+    const navLinks = document.getElementById("nav-links");
+    hamburger.addEventListener("click", () => {
+      navLinks.classList.toggle("active");
+    });
+    </script>
+</body>
+</html>
